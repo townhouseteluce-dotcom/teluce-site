@@ -655,6 +655,9 @@ button.price-figure:hover img{transform:scale(1.015)}
 .footer-credit{color:rgba(229,197,123,.62);font-size:11px;letter-spacing:.01em}
 .footer-biz{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:2px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;line-height:1.7;color:rgba(255,255,255,.4);letter-spacing:.005em}
 .footer-biz b{font-weight:500;color:rgba(229,197,123,.6);margin-right:5px}
+.footer-legal{margin-top:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:11px;line-height:1.8;color:rgba(255,255,255,.42)}
+.footer-legal b{font-weight:500;color:rgba(229,197,123,.7);margin-right:6px}
+.footer-legal a{color:rgba(229,197,123,.62);text-decoration:none;border-bottom:1px solid rgba(229,197,123,.25)}
 
 /* ---------- mobile bar ---------- */
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;background:rgba(9,10,13,.97);border-top:1px solid rgba(229,197,123,.25);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;backdrop-filter:blur(10px)}
@@ -1075,7 +1078,7 @@ button.price-figure:hover img{transform:scale(1.015)}
               <span class="hero-badge is-key"><span class="dot"></span>시행사 직영 분양 · 중간 대행 없음</span>
               <span class="hero-badge"><span class="dot"></span>계약~입주 후 A/S 직통</span>
               <span class="hero-badge"><span class="dot"></span>실입주금 3억대부터</span>
-              <span class="hero-badge"><span class="dot"></span>즉시 입주 · 신규 모델하우스</span>
+              <span class="hero-badge"><span class="dot"></span>모델하우스 사전예약 · 실물 확인</span>
               <span class="hero-badge">17세대 중 7세대 분양 완료</span>
               <span class="hero-badge is-urgent"><span class="dot"></span>잔여 세대 마감 임박</span>
               <span class="hero-badge is-gift"><span class="dot"></span>방문 예약 시 사은품</span>
@@ -1167,7 +1170,7 @@ button.price-figure:hover img{transform:scale(1.015)}
         <span class="eyebrow on-light">About the site</span>
         <h2 class="title">사진이 아니라,<br><span class="thin">직접 열어 보고 닫아 보세요</span></h2>
         <p class="lead">텔루체는 말과 이미지로만 분양하지 않습니다. 이미 지어진 철근콘크리트 주택을 직접 방문해 마감재와 구조, 채광과 층고를 확인하고 결정하실 수 있습니다. 6호 매매가 완료된 뒤 새로 꾸민 모델하우스가 문을 열어, 지금 <b>‘구경하는 집’</b>으로 운영 중입니다.</p>
-        <p class="lead">이 현장은 토지주가 직접 진행하는 사업입니다. 시행은 <b>주식회사 영운</b>이 맡고, 하우스링이 분양·개발 파트너로 함께하고 있습니다.</p>
+        <p class="lead">이 현장은 토지주가 직접 진행하는 사업입니다. 시행은 <b>주식회사 영운</b>이 맡고, 분양 홍보와 모델하우스 방문 예약 안내는 현장에서 직접 맡고 있습니다.</p>
         <ul class="check-list">
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>신규 모델하우스 오픈</b> — 거실·주방·다락·테라스까지 실제 세대 그대로</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>17세대 중 2·3·4·5·6·9·15호 분양 완료</b> — 잔여 세대 선착순 상담</span></li>
@@ -1208,7 +1211,7 @@ button.price-figure:hover img{transform:scale(1.015)}
           <a class="btn btn-gold" href="#booking"><svg aria-hidden="true"><use href="#i-calendar"/></svg>방문 예약하기</a>
           <a class="btn btn-ghost" href="tel:+821062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>담당 실장 010-6235-6914</a>
         </div>
-        <p class="film-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>영상은 소리 없이 반복 재생되고, 화면을 누르면 멈춥니다. 영상 속 <b>010-4825-7879</b>는 하우스링 대표 번호이며, 이 현장 상담은 위 담당 실장 번호로 연결됩니다.</span></p>
+        <p class="film-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>영상은 소리 없이 반복 재생되고, 화면을 누르면 멈춥니다. 영상 속 <b>010-4825-7879</b>는 분양 홍보·예약 안내 번호이며, 이 현장 상담은 위 담당 실장 번호로 연결됩니다.</span></p>
       </div>
     </div>
   </div>
@@ -1981,9 +1984,9 @@ button.price-figure:hover img{transform:scale(1.015)}
     </div>
     <div class="cr-rule" aria-hidden="true"></div>
     <div class="cr-item">
-      <span class="cr-label">Sales Partner</span>
-      <b>하우스링</b>
-      <small>분양 · 개발 파트너</small>
+      <span class="cr-label">Promotion</span>
+      <b>분양 홍보 · 방문 예약</b>
+      <small>010-4825-7879</small>
     </div>
   </div>
 </section>
@@ -2022,7 +2025,7 @@ button.price-figure:hover img{transform:scale(1.015)}
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>층간소음 걱정 없이 철근콘크리트 집을 원하시는 분</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>역세권·초품아를 포기하기 어려운 분</li>
             <li><svg aria-hidden="true"><use href="#i-check"/></svg>다락 한 층을 아이 놀이터·서재로 쓰고 싶은 분</li>
-            <li><svg aria-hidden="true"><use href="#i-check"/></svg>완공된 실물을 보고 결정하고 싶은 분</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>모델하우스 실물을 직접 보고 결정하고 싶은 분</li>
           </ul>
         </div>
       </div>
@@ -2085,6 +2088,9 @@ button.price-figure:hover img{transform:scale(1.015)}
       <span><b>대표자</b>유순정</span>
       <span><b>사업자등록번호</b>435-81-01368</span>
       <span><b>사업장 주소</b>경기도 이천시 신둔면 서이천로 878</span>
+    </div>
+    <div class="footer-legal" aria-label="홈페이지 안내">
+      <p><b>안내</b> 본 홈페이지는 용인 텔루체 타운하우스 분양 홍보 및 모델하우스 방문 예약 안내 페이지이며, 실제 분양계약 체결·사용승인·시공·입주 및 분양대금 관리에 관한 일체의 법적 책임은 시행사(주식회사 영운)에 있습니다. | 분양 홍보·예약 담당: <a href="tel:+821048257879">010-4825-7879</a></p>
     </div>
     <div class="footer-bottom">
       <p>© 2026 TELUCE. All rights reserved.<br><span class="footer-credit">시행 · 토지주 직접 진행 주식회사 영운 · 분양 문의 010-6235-6914</span></p>
