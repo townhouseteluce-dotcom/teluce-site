@@ -663,34 +663,11 @@ button.price-figure:hover img{transform:scale(1.015)}
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;background:rgba(9,10,13,.97);border-top:1px solid rgba(229,197,123,.25);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;backdrop-filter:blur(10px)}
 .mobile-bar .btn{flex:1;min-height:48px;font-size:14.5px}
 
-/* ---------- pipeline ---------- */
-.pipeline{background:radial-gradient(120% 80% at 82% -10%,rgba(212,175,55,.12),rgba(212,175,55,0) 60%),linear-gradient(180deg,#0B0C10,#101218 62%,#0B0C10);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.pipeline::before{content:"";position:absolute;right:-180px;top:-180px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(212,175,55,.14);pointer-events:none}
-.pipe-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative}
-.pipe-head .btn{flex:none}
-.pipe-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(26px,3.6vw,42px);position:relative}
-.pipe-card{display:flex;flex-direction:column;border:1px solid rgba(212,175,55,.24);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));padding:22px 20px 20px;transition:border-color .3s,transform .3s,box-shadow .3s}
-.pipe-card:hover{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 26px 50px -32px rgba(0,0,0,.95)}
-.pipe-no{font-family:var(--ff-serif);font-size:11px;letter-spacing:.26em;color:var(--gold);margin-bottom:10px}
-.pipe-region{display:block;font-size:10.5px;letter-spacing:.18em;color:rgba(245,243,238,.55);text-transform:uppercase}
-.pipe-card h3{font-size:16.5px;font-weight:700;line-height:1.42;margin:7px 0 0;letter-spacing:-.025em;color:var(--ink)}
-.pipe-size{display:inline-block;align-self:flex-start;margin-top:10px;font-family:var(--ff-serif);font-size:12px;letter-spacing:.04em;color:var(--gold-soft);border:1px solid rgba(212,175,55,.42);padding:3px 10px}
-.pipe-list{margin-top:14px;display:grid;gap:7px;border-top:1px solid rgba(212,175,55,.16);padding-top:13px}
-.pipe-list li{font-size:12.5px;line-height:1.62;color:rgba(245,243,238,.74);display:flex;gap:7px}
-.pipe-list li svg{width:13px;height:13px;flex:none;margin-top:4px;color:var(--gold)}
-.pipe-list b{color:var(--gold-pale);font-weight:600}
-.pipe-cta{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--gold-soft);border-bottom:1px solid rgba(212,175,55,.35);padding-bottom:2px;align-self:flex-start}
-.pipe-cta:hover{color:var(--gold-pale);border-color:var(--gold)}
-.pipe-cta svg{width:12px;height:12px}
-.pipe-foot{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:clamp(20px,3vw,30px);padding-top:18px;border-top:1px solid var(--line);position:relative}
-.pipe-foot p{font-size:11.5px;color:var(--muted);line-height:1.7;max-width:640px}
-.pipe-foot .status-cta{display:flex;gap:9px;flex-wrap:wrap}
+
 .way-note{margin-top:10px;padding:10px 12px;border-left:2px solid var(--gold);background:rgba(212,175,55,.07);font-size:13px !important;line-height:1.7;color:var(--ink-2) !important}
 .way-note b{color:var(--gold-soft)}
 @media (max-width:1240px){.nav a{padding:10px 6px;font-size:12.5px}.header-actions{gap:6px}}
 @media (max-width:1120px){.nav{display:none}.burger{display:flex}}
-@media (max-width:1080px){.pipe-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.pipe-grid{grid-template-columns:1fr}.pipe-head .btn{width:100%}}
 /* ---------- dark theme form polish ---------- */
 .field input::placeholder,.field textarea::placeholder{color:rgba(245,243,238,.42)}
 .field select option{background:#15171E;color:#F5F3EE}
@@ -973,7 +950,6 @@ button.price-figure:hover img{transform:scale(1.015)}
       <a href="#gallery">갤러리</a>
       <a href="#location">입지</a>
       <a href="#status">분양 현황</a>
-      <a href="#pipeline">차기 4개 현장</a>
       <a href="/magazine/">매거진</a>
       <a href="#booking">방문 예약</a>
     </nav>
@@ -990,7 +966,6 @@ button.price-figure:hover img{transform:scale(1.015)}
   <a href="#gallery">갤러리 <span>GALLERY</span></a>
   <a href="#location">입지 환경 <span>LOCATION</span></a>
   <a href="#status">분양 현황 <span>STATUS</span></a>
-  <a href="#pipeline">차기 개발 4개 현장 <span>PIPELINE</span></a>
   <a href="/magazine/">매거진 <span>MAGAZINE</span></a>
   <a href="#channel">채널 <span>CHANNEL</span></a>
   <a href="#booking">방문 예약 <span>VISIT</span></a>
@@ -1095,7 +1070,6 @@ button.price-figure:hover img{transform:scale(1.015)}
         <a class="btn btn-line" href="#status"><svg aria-hidden="true"><use href="#i-info"/></svg>공식 분양가표 보기</a>
         <a class="btn btn-ghost" href="sms:+821062356914?body=%5B%ED%85%94%EB%A3%A8%EC%B2%B4%5D%20%EC%9A%A9%EC%9D%B8%20%EA%B3%A0%EB%A6%BC%EB%8F%99%20%ED%85%94%EB%A3%A8%EC%B2%B4%20%EB%B0%A9%EB%AC%B8%20%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><svg aria-hidden="true"><use href="#i-sms"/></svg>문자로 예약</a>
         <a class="btn btn-ghost" href="https://talk.naver.com/ct/wfuyhez" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>네이버 톡톡</a>
-        <a class="btn btn-ghost" href="#pipeline"><svg aria-hidden="true"><use href="#i-arrow"/></svg>차기 개발 4개 현장</a>
       </div>
       <a class="hero-tel" href="tel:+821062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>분양 상담 담당 실장 <b>010-6235-6914</b></a>
     </div>
@@ -1606,77 +1580,6 @@ button.price-figure:hover img{transform:scale(1.015)}
       <div class="status-cta">
         <a class="btn btn-gold btn-sm" href="#booking"><svg aria-hidden="true"><use href="#i-calendar"/></svg>방문 예약</a>
         <a class="btn btn-line btn-sm" href="sms:+821062356914?body=%5B%ED%85%94%EB%A3%A8%EC%B2%B4%5D%20%ED%85%94%EB%A3%A8%EC%B2%B4%20%EC%9E%94%EC%97%AC%20%EC%84%B8%EB%8C%80%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4."><svg aria-hidden="true"><use href="#i-sms"/></svg>문자 문의</a>
-        <a class="btn btn-line btn-sm" href="https://talk.naver.com/ct/wfuyhez" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>톡톡 상담</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ pipeline (차기 개발 4개 현장) ============ -->
-<section class="section pipeline" id="pipeline" aria-label="차기 개발 파이프라인">
-  <div class="wrap">
-    <div class="pipe-head" data-reveal>
-      <div>
-        <span class="eyebrow">Upcoming projects</span>
-        <h2 class="title">텔루체를 잇는<br><span class="thin">4대 핵심 개발 현장</span></h2>
-        <p class="lead">텔루체를 잇는 다음 자리들입니다. 이천 산수유마을과 12,000평 수목원 단지, 인제 내린천, 통영 사량도까지 — 토지마다 다른 컨셉으로 이어집니다.</p>
-      </div>
-      <a class="btn btn-line" href="#contact"><svg aria-hidden="true"><use href="#i-arrow"/></svg>공동 개발·분양 상담</a>
-    </div>
-    <div class="pipe-grid">
-      <article class="pipe-card" data-reveal>
-        <span class="pipe-no">01</span>
-        <span class="pipe-region">경기 이천 · 백사면</span>
-        <h3>도립리 624-1<br>산수유마을</h3>
-        <span class="pipe-size">약 3,000평대</span>
-        <ul class="pipe-list">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>이천 산수유축제</b>가 열리는 마을 바로 옆</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>필지 60~70평대 + <b>10평 모듈러</b> 조합</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>토지 포함 <b>1억대</b> · 1가구 2주택 미포함 컨셉의 수익형 세컨하우스</span></li>
-        </ul>
-        <a class="pipe-cta" href="#contact">공동 개발·분양 상담<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </article>
-      <article class="pipe-card" data-reveal>
-        <span class="pipe-no">02</span>
-        <span class="pipe-region">경기 이천 · 도봉리</span>
-        <h3>도봉리 612-3 일대<br>수목원형 복합테마파크</h3>
-        <span class="pipe-size">약 12,000평 대단지</span>
-        <ul class="pipe-list">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>수목원형 <b>복합테마파크</b> + 대단지 전원주택</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>빌라 2억대 / 타운하우스 3억대 / 전원주택 4억대</b></span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>기존 수목원 <b>조경 완비</b> — 땅 자체가 이미 정원</span></li>
-        </ul>
-        <a class="pipe-cta" href="#contact">공동 개발·분양 상담<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </article>
-      <article class="pipe-card" data-reveal>
-        <span class="pipe-no">03</span>
-        <span class="pipe-region">강원 인제 · 미산리</span>
-        <h3>미산리<br>내린천 바로 앞</h3>
-        <span class="pipe-size">약 3,000평</span>
-        <ul class="pipe-list">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>내린천 바로 앞</b> 액티비티·휴양 복합 레저</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>대지 약 <b>70평대</b> 세컨하우스</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>토지 포함 <b>1억 원 미만</b> · 1가구 2주택 미포함 컨셉</span></li>
-        </ul>
-        <a class="pipe-cta" href="#contact">공동 개발·분양 상담<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </article>
-      <article class="pipe-card" data-reveal>
-        <span class="pipe-no">04</span>
-        <span class="pipe-region">경남 통영 · 사량도</span>
-        <h3>사량도<br>바닷가 오션뷰</h3>
-        <span class="pipe-size">약 1,000평대</span>
-        <ul class="pipe-list">
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>바닷가 <b>오션뷰</b> 입지</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><b>럭셔리 모듈러 펜션</b> 개발</span></li>
-        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>운영형 펜션 사업 구상</span></li>
-        </ul>
-        <a class="pipe-cta" href="#contact">공동 개발·분양 상담<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </article>
-    </div>
-    <div class="pipe-foot" data-reveal>
-      <p>* 각 현장은 기획·검토 단계로, 인허가·사업 일정·분양가와 조건은 확정 전 협의에 따라 조정될 수 있습니다.</p>
-      <div class="status-cta">
-        <a class="btn btn-gold btn-sm" href="tel:+821062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>사업 상담 010-6235-6914</a>
         <a class="btn btn-line btn-sm" href="https://talk.naver.com/ct/wfuyhez" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>톡톡 상담</a>
       </div>
     </div>
