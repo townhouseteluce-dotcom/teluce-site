@@ -414,6 +414,27 @@ h2.title{font-size:clamp(24px,3.4vw,36px);line-height:1.36;font-weight:700;lette
 .lb-close:hover{border-color:var(--gold);color:var(--gold-soft)}
 .lb-close svg{width:18px;height:18px}
 
+/* ---------- 방문 안내 팝업 ---------- */
+.visit-pop{position:fixed;inset:0;z-index:130;display:none;align-items:center;justify-content:center;padding:clamp(14px,4vw,40px);background:rgba(4,5,8,.76);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.visit-pop.open{display:flex}
+.visit-pop-card{position:relative;width:100%;max-width:452px;max-height:calc(100dvh - 36px);overflow-y:auto;background:linear-gradient(168deg,#13161E 0%,#0B0C10 58%,#0E1015 100%);border:1px solid var(--line-gold);box-shadow:0 40px 80px -30px rgba(0,0,0,.95);padding:clamp(26px,4.4vw,36px) clamp(20px,4vw,32px) clamp(20px,3vw,26px);-webkit-overflow-scrolling:touch}
+.visit-pop-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,rgba(212,175,55,0),var(--gold) 50%,rgba(212,175,55,0))}
+.visit-pop-card:focus{outline:none}
+.visit-pop-x{position:absolute;right:8px;top:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid rgba(212,175,55,.26);color:var(--ink-2)}
+.visit-pop-x:hover{border-color:var(--gold);color:var(--gold-soft)}
+.visit-pop-x svg{width:15px;height:15px}
+.visit-pop-eyebrow{display:block;padding-right:38px;margin-bottom:12px;font-family:var(--ff-serif);font-size:11px;letter-spacing:.16em;color:var(--gold);line-height:1.6}
+.visit-pop-title{font-size:clamp(19px,2.5vw,24px);line-height:1.44;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.visit-pop-body{margin-top:12px;font-size:14.5px;line-height:1.85;color:var(--muted);word-break:keep-all}
+.visit-pop-body + .visit-pop-body{margin-top:10px}
+.visit-pop-note{margin-top:14px;padding:10px 14px;border-left:2px solid var(--gold);background:rgba(212,175,55,.07);font-size:14px;line-height:1.7;color:var(--ink-2)}
+.visit-pop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.visit-pop-actions .btn{flex:1 1 150px;min-height:48px;padding:0 14px;font-size:14.5px}
+.visit-pop-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.visit-pop-today{background:none;border:0;border-bottom:1px solid rgba(214,208,196,.26);padding:5px 0;font-size:12.5px;color:rgba(214,208,196,.66);letter-spacing:-.01em}
+.visit-pop-today:hover{color:var(--gold-soft);border-bottom-color:var(--gold-soft)}
+@media (max-width:480px){.visit-pop-actions .btn{flex:1 1 100%}}
+
 /* ---------- location ---------- */
 .location{background:var(--cream)}
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,56px);align-items:start}
@@ -2001,6 +2022,26 @@ button.price-figure:hover img{transform:scale(1.015)}
   <a class="btn btn-gold" href="tel:+821062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 상담</a>
 </div>
 
+<div class="visit-pop" id="visitPop" role="dialog" aria-modal="true" aria-labelledby="visitPopTitle" aria-describedby="visitPopBody">
+  <div class="visit-pop-card" id="visitPopCard" tabindex="-1">
+    <button class="visit-pop-x" id="visitPopX" type="button" aria-label="안내 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="visit-pop-eyebrow">용인 고림동 텔루체 · 100% 사전예약제</p>
+    <h2 class="visit-pop-title" id="visitPopTitle">현장에 직접 들어오셔서 천천히 둘러보세요</h2>
+    <div id="visitPopBody">
+      <p class="visit-pop-body">단지 입구에서 멈추지 마시고 임원로 114-5 ‘구경하는 집’ 모델하우스로 올라오시면 실제 세대와 동선을 직접 보시며 편하게 안내받으실 수 있습니다.</p>
+      <p class="visit-pop-body visit-pop-note">현재 계약 해지 세대 특가가 진행 중입니다.</p>
+      <p class="visit-pop-body">임원로 114-5 현장에 들어오셔서 실제 세대를 천천히 둘러보시고, 담당 실장님(010-6235-6914)께 개인적으로 연락 주시면 시크릿 조건으로 안내해 드리겠습니다.</p>
+    </div>
+    <div class="visit-pop-actions">
+      <a class="btn btn-gold" href="tel:01062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 예약 010-6235-6914</a>
+      <button class="btn btn-ghost" id="visitPopClose" type="button">닫기</button>
+    </div>
+    <div class="visit-pop-foot">
+      <button class="visit-pop-today" id="visitPopToday" type="button">오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+
 <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
   <button class="lb-close" id="lbClose" type="button" aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   <figure>
@@ -2443,6 +2484,62 @@ button.price-figure:hover img{transform:scale(1.015)}
       navigator.clipboard.writeText(text).then(done, fallback);
     } else { fallback(); }
   });
+
+  /* ---------- 방문 안내 팝업 ---------- */
+  (function(){
+    var pop = document.getElementById('visitPop');
+    if (!pop) return;
+    var card = document.getElementById('visitPopCard');
+    var xBtn = document.getElementById('visitPopX');
+    var closeBtn = document.getElementById('visitPopClose');
+    var todayBtn = document.getElementById('visitPopToday');
+    var KEY = 'teluce.visitPop.hideDate';
+    var lastFocus = null;
+
+    function todayKey(){
+      var d = new Date();
+      var m = d.getMonth() + 1, day = d.getDate();
+      return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (day < 10 ? '0' + day : day);
+    }
+    function hiddenToday(){
+      try { return window.localStorage.getItem(KEY) === todayKey(); } catch (err) { return false; }
+    }
+    function rememberToday(){
+      try { window.localStorage.setItem(KEY, todayKey()); } catch (err) {}
+    }
+    function openPop(){
+      if (pop.classList.contains('open')) return;
+      lastFocus = document.activeElement;
+      pop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (card && card.focus) card.focus({preventScroll:true});
+    }
+    function closePop(){
+      if (!pop.classList.contains('open')) return;
+      pop.classList.remove('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+      lastFocus = null;
+    }
+
+    if (xBtn) xBtn.addEventListener('click', closePop);
+    if (closeBtn) closeBtn.addEventListener('click', closePop);
+    if (todayBtn) todayBtn.addEventListener('click', function(){ rememberToday(); closePop(); });
+    pop.addEventListener('click', function(e){ if (e.target === pop) closePop(); });
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') closePop();
+    });
+    pop.addEventListener('keydown', function(e){
+      if (e.key !== 'Tab' || !card) return;
+      var f = card.querySelectorAll('button, a[href]');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+
+    if (!hiddenToday()) setTimeout(openPop, 900);
+  })();
 })();
 </script>
 </body>
