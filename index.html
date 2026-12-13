@@ -429,11 +429,13 @@ h2.title{font-size:clamp(24px,3.4vw,36px);line-height:1.36;font-weight:700;lette
 .visit-pop-body + .visit-pop-body{margin-top:10px}
 .visit-pop-note{margin-top:14px;padding:10px 14px;border-left:2px solid var(--gold);background:rgba(212,175,55,.07);font-size:14px;line-height:1.7;color:var(--ink-2)}
 .visit-pop-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.visit-pop-actions .btn{flex:1 1 150px;min-height:48px;padding:0 14px;font-size:14.5px}
+.visit-pop-actions .btn{min-height:48px;padding:0 12px;font-size:14.5px}
+.visit-pop-call{flex:1 1 auto;white-space:nowrap}
+.visit-pop-close{flex:0 0 84px}
 .visit-pop-foot{display:flex;justify-content:flex-end;margin-top:12px}
 .visit-pop-today{background:none;border:0;border-bottom:1px solid rgba(214,208,196,.26);padding:5px 0;font-size:12.5px;color:rgba(214,208,196,.66);letter-spacing:-.01em}
 .visit-pop-today:hover{color:var(--gold-soft);border-bottom-color:var(--gold-soft)}
-@media (max-width:480px){.visit-pop-actions .btn{flex:1 1 100%}}
+@media (max-width:480px){.visit-pop-call,.visit-pop-close{flex:1 1 100%}}
 
 /* ---------- location ---------- */
 .location{background:var(--cream)}
@@ -2033,8 +2035,8 @@ button.price-figure:hover img{transform:scale(1.015)}
       <p class="visit-pop-body">임원로 114-5 현장에 들어오셔서 실제 세대를 천천히 둘러보시고, 담당 실장님(010-6235-6914)께 개인적으로 연락 주시면 시크릿 조건으로 안내해 드리겠습니다.</p>
     </div>
     <div class="visit-pop-actions">
-      <a class="btn btn-gold" href="tel:01062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 예약 010-6235-6914</a>
-      <button class="btn btn-ghost" id="visitPopClose" type="button">닫기</button>
+      <a class="btn btn-gold visit-pop-call" href="tel:01062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 예약 010-6235-6914</a>
+      <button class="btn btn-ghost visit-pop-close" id="visitPopClose" type="button">닫기</button>
     </div>
     <div class="visit-pop-foot">
       <button class="visit-pop-today" id="visitPopToday" type="button">오늘 하루 보지 않기</button>
