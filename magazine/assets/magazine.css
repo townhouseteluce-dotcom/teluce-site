@@ -224,20 +224,6 @@ table.price tr:last-child td{border-bottom:0}
 /* mobile bar */
 .mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:70;padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;background:rgba(9,10,13,.94);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
 .mobile-bar .btn{flex:1;min-height:48px;font-size:14px}
-
-/* B2B agency banner */
-.ag-banner{margin:0 0 clamp(46px,6vw,68px);border:1px solid var(--line);border-left:3px solid var(--gold);background:var(--card);padding:clamp(18px,2.6vw,26px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
-.ag-banner .ab-txt{max-width:680px}
-.ag-banner .ab-eyebrow{display:block;font-family:var(--ff-serif);font-size:10.5px;letter-spacing:.2em;color:var(--gold);font-weight:600;margin-bottom:6px}
-.ag-banner h2{margin:0 0 6px;font-size:clamp(17px,2.2vw,20px);line-height:1.4;letter-spacing:-.02em;color:var(--ink)}
-.ag-banner p{margin:0;font-size:12.5px;line-height:1.75;color:var(--muted)}
-.ag-banner .ab-actions{display:flex;flex-wrap:wrap;gap:8px}
-.ag-banner .btn{min-height:44px;padding:0 16px;font-size:13.5px}
-@media (max-width:620px){
-  .ag-banner .ab-actions{width:100%}
-  .ag-banner .btn{flex:1;padding:0 10px}
-}
-
 @media (max-width:900px){
   .mag-grid{grid-template-columns:repeat(2,1fr)}
   .pager{grid-template-columns:1fr}
