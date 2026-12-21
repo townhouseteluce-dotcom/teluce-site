@@ -67,6 +67,21 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "용인 텔루체 타운하우스 현장 영상 — 외관, 타일 테라스, 잔디 마당, 루프탑",
+  "description": "2026년 11월 경기도 용인시 처인구 임원로 114-5 텔루체 현장에서 직접 촬영한 영상. 흰 벽 3층 주택 외관과 타일 테라스, 잔디 마당과 파란 파라솔, 3층과 루프탑.",
+  "thumbnailUrl": ["https://teluce.co.kr/assets/video/hero-site-poster.jpg"],
+  "uploadDate": "2026-12-22T00:00:00+09:00",
+  "contentUrl": "https://teluce.co.kr/assets/video/hero-site.mp4",
+  "duration": "PT12S",
+  "width": 1280,
+  "height": 720,
+  "inLanguage": "ko"
+}
+</script>
 <script>document.documentElement.classList.add('js');</script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -174,15 +189,6 @@ h2.title{font-size:clamp(24px,3.4vw,36px);line-height:1.36;font-weight:700;lette
 .hero-top{position:relative;width:100%;height:clamp(360px,56vh,620px);overflow:hidden;background:#06070A;isolation:isolate}
 .hero-media{position:absolute;inset:0;z-index:0;overflow:hidden;background:#06070A}
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
-.hero-shot{position:absolute;inset:0;opacity:0;transition:opacity 1.35s cubic-bezier(.4,0,.2,1);pointer-events:none;will-change:opacity}
-.hero-shot.is-on{opacity:1}
-.hero-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:scale(1.02);backface-visibility:hidden}
-.hero-shot.is-on img{animation:heroZoomA 7.4s cubic-bezier(.25,.55,.35,1) forwards}
-.hero-shot[data-kb="b"].is-on img{animation-name:heroZoomB}
-.hero-shot[data-kb="c"].is-on img{animation-name:heroZoomC}
-@keyframes heroZoomA{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.13) translate3d(-1.6%,-1.1%,0)}}
-@keyframes heroZoomB{from{transform:scale(1.14) translate3d(1.4%,1%,0)}to{transform:scale(1.03) translate3d(0,0,0)}}
-@keyframes heroZoomC{from{transform:scale(1.06) translate3d(-1.3%,.6%,0)}to{transform:scale(1.16) translate3d(1.1%,-1%,0)}}
 /* 영상 위에는 글자를 얹지 않는다 — 헤더 가독용 상단 veil + 아래로 갈수록 페이지 바탕색으로 */
 .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(6,7,10,.88) 0%,rgba(6,7,10,.52) 9%,rgba(6,7,10,.14) 22%,rgba(6,7,10,0) 36%),linear-gradient(0deg,rgba(11,12,16,.98) 0%,rgba(11,12,16,.8) 7%,rgba(11,12,16,0) 30%)}
 .hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:start;gap:clamp(22px,3.6vw,54px);width:100%;max-width:var(--max);margin:0 auto;padding:clamp(26px,3.2vw,44px) clamp(20px,5vw,40px) clamp(26px,3.4vw,42px)}
@@ -706,35 +712,44 @@ button.price-figure:hover img{transform:scale(1.015)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js [data-reveal]{opacity:1;transform:none;transition:none}
-  .hero-shot.is-on img{animation:none}
-  .hero-shot{transition:none}
   .gal-item img{transition:none}
 }
 
-/* ---------- site film ---------- */
-.film{background:linear-gradient(170deg,#0A0B0F,#111319 62%,#171922);color:#fff;border-top:1px solid rgba(229,197,123,.12);border-bottom:1px solid rgba(229,197,123,.12)}
-.film-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(26px,4.4vw,60px);align-items:center;margin-top:clamp(18px,2.8vw,26px)}
-.film-media{display:flex;justify-content:center}
-.film-frame{position:relative;width:min(100%,336px);padding:9px;border:1px solid rgba(229,197,123,.42);background:rgba(255,255,255,.04);box-shadow:0 34px 64px -34px rgba(0,0,0,.95);cursor:pointer}
-.film-frame::before,.film-frame::after{content:"";position:absolute;width:22px;height:22px;border:1px solid var(--gold);pointer-events:none}
-.film-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.film-frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.film-frame video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#05060A}
-.film-badge{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:6px 12px;background:#0C0E13;border:1px solid var(--line-gold);font-family:var(--ff-serif);font-size:10.5px;letter-spacing:.16em;color:var(--gold-pale)}
-.film-badge svg{width:11px;height:11px;color:var(--gold)}
-.film-state{position:absolute;right:15px;top:15px;z-index:2;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(6,7,10,.62);border:1px solid rgba(229,197,123,.4);color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s,border-color .2s}
-.film-frame:hover .film-state,.film-frame:focus-within .film-state,.film-frame.is-paused .film-state{opacity:1}
+/* ---------- site tour (현장 영상) ---------- */
+.tour{background:linear-gradient(170deg,#0A0B0F,#111319 62%,#171922);color:#fff;border-top:1px solid rgba(229,197,123,.12);border-bottom:1px solid rgba(229,197,123,.12)}
+.tour-head{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,3.4vw,44px);align-items:end}
+.tour-head .lead{max-width:54ch;justify-self:end;margin-bottom:4px}
+.tour-stage{margin-top:clamp(20px,3vw,32px)}
+.tour-frame{position:relative;padding:9px;border:1px solid rgba(229,197,123,.42);background:rgba(255,255,255,.04);box-shadow:0 40px 80px -40px rgba(0,0,0,.95);cursor:pointer}
+.tour-frame::before,.tour-frame::after{content:"";position:absolute;width:24px;height:24px;border:1px solid var(--gold);pointer-events:none}
+.tour-frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.tour-frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.tour-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#05060A}
+.tour-badge{position:absolute;left:24px;bottom:24px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:rgba(6,7,10,.66);border:1px solid var(--line-gold);font-family:var(--ff-serif);font-size:10.5px;letter-spacing:.16em;color:var(--gold-pale);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.tour-badge svg{width:11px;height:11px;color:var(--gold)}
+.film-state{position:absolute;right:24px;top:24px;z-index:2;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(6,7,10,.62);border:1px solid rgba(229,197,123,.4);color:#fff;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .25s,border-color .2s}
+.tour-frame:hover .film-state,.tour-frame:focus-within .film-state,.tour-frame.is-paused .film-state{opacity:1}
 .film-state:hover{border-color:var(--gold);color:var(--gold-pale)}
 .film-state svg{width:13px;height:13px}
 .film-state .i-play{display:none}
-.film-frame.is-paused .film-state .i-pause{display:none}
-.film-frame.is-paused .film-state .i-play{display:block}
-.film-copy .title{margin-top:2px}
-.film-copy .lead{max-width:52ch}
-.film-points{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.tour-frame.is-paused .film-state .i-pause{display:none}
+.tour-frame.is-paused .film-state .i-play{display:block}
+.tour-chapters{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tour-chapters button{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid rgba(229,197,123,.26);background:rgba(255,255,255,.03);color:rgba(255,255,255,.76);font:inherit;font-size:12.5px;letter-spacing:-.015em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.tour-chapters button b{font-family:var(--ff-serif);font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--gold)}
+.tour-chapters button:hover,.tour-chapters button.is-active{border-color:var(--gold);background:rgba(212,175,55,.15);color:#fff}
+.tour-chapters button.is-active b{color:var(--gold-pale)}
+.tour-reel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,16px);margin-top:clamp(18px,2.4vw,24px)}
+.tour-clip{position:relative;margin:0;border:1px solid rgba(229,197,123,.22);background:rgba(255,255,255,.03);overflow:hidden}
+.tour-clip video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#05060A}
+.clip-no{position:absolute;top:12px;left:12px;z-index:2;padding:4px 9px;background:rgba(6,7,10,.66);border:1px solid rgba(229,197,123,.32);font-family:var(--ff-serif);font-size:10.5px;letter-spacing:.16em;color:var(--gold-pale);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.tour-clip figcaption{padding:12px 15px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.tour-clip figcaption b{display:block;font-size:14px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.tour-clip figcaption small{display:block;margin-top:4px;font-size:11.5px;line-height:1.65;color:rgba(255,255,255,.52)}
+.film-points{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
 .film-points span{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid rgba(229,197,123,.3);background:rgba(255,255,255,.04);font-size:12px;color:var(--gold-pale);letter-spacing:-.01em}
 .film-points svg{width:12px;height:12px;color:var(--gold);flex:none}
-.film-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.film-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
 .film-note{margin-top:15px;font-size:11.5px;color:rgba(255,255,255,.46);display:flex;gap:7px;align-items:flex-start;line-height:1.75}
 .film-note svg{width:13px;height:13px;flex:none;margin-top:3px;color:var(--gold)}
 
@@ -756,11 +771,21 @@ button.price-figure:hover img{transform:scale(1.015)}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
-  .film-grid{grid-template-columns:1fr;gap:38px}
+  .tour-head{grid-template-columns:1fr;gap:14px;align-items:start}
+  .tour-head .lead{justify-self:start}
   .life-head{grid-template-columns:1fr;align-items:start}
 }
 @media (max-width:640px){
-  .film-frame{width:min(100%,300px)}
+  .tour-frame{padding:5px}
+  .tour-badge{left:12px;bottom:12px}
+  .film-state{right:12px;top:12px}
+  .tour-chapters{gap:6px}
+  .tour-chapters button{padding:8px 10px;font-size:11.5px;gap:6px}
+  .tour-reel{gap:6px}
+  .tour-clip figcaption{padding:9px 9px 10px}
+  .tour-clip figcaption b{font-size:11.5px;line-height:1.4}
+  .tour-clip figcaption small{display:none}
+  .clip-no{top:6px;left:6px;padding:3px 6px;font-size:9.5px}
   .life-grid{grid-template-columns:1fr}
   .life-grid .gal-item.is-hero img{aspect-ratio:16/11}
 }
@@ -1013,55 +1038,28 @@ button.price-figure:hover img{transform:scale(1.015)}
 <section class="hero" id="top" aria-label="텔루체 현장 하이라이트">
   <div class="hero-top">
     <div class="hero-media" id="heroMedia" aria-hidden="true">
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/photos/hero-video-poster.jpg">
-            <source src="assets/hero-video.mp4" type="video/mp4">
-          </video>
-      <div class="hero-shot" data-kicker="단지 외관 · 정원" data-label="철근콘크리트 3층 + 다락" data-kb="a">
-            <img src="assets/photos/hero-01-exterior.jpg" alt="용인 고림동 텔루체 타운하우스 외관과 개별 정원" width="1600" height="900" fetchpriority="high" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="마당 · 조경" data-label="노을이 드는 개별 정원" data-kb="c">
-            <img src="assets/photos/hero-02-sunset.jpg" alt="노을이 드는 텔루체 단지의 잔디 마당" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="야간 · 벙커주차" data-label="구경하는 집, 밤의 표정" data-kb="b">
-            <img src="assets/photos/hero-03-twilight.jpg" alt="해질녘 텔루체 단지 외관과 벙커주차장" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="주차 · 진입" data-label="114-5, 단지 입구와 벙커주차" data-kb="a">
-            <img src="assets/photos/hero-04-day-bunker.jpg" alt="낮에 본 텔루체 벙커주차장과 구경하는 집 배너" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="1층 거실" data-label="아일랜드 주방과 다이닝" data-kb="c">
-            <img src="assets/photos/hero-05-living.jpg" alt="텔루체 1층 거실과 아일랜드 주방" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="주방" data-label="아치형 수납과 아일랜드 식탁" data-kb="b">
-            <img src="assets/photos/hero-06-kitchen.jpg" alt="텔루체 주방과 아일랜드 식탁" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="마당 · 테라스" data-label="파라솔과 바비큐 테이블" data-kb="c">
-            <img src="assets/photos/hero-07-terrace.jpg" alt="텔루체 마당과 테라스, 파라솔" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="루프탑" data-label="아파트 숲과 산이 함께 보이는 조망" data-kb="a">
-            <img src="assets/photos/hero-08-rooftop.jpg" alt="텔루체 루프탑에서 본 단지와 조망" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
-      <div class="hero-shot" data-kicker="다락" data-label="약 11평, 창으로 들어오는 채광" data-kb="b">
-            <img src="assets/photos/hero-09-attic.jpg" alt="텔루체 다락, 큰 창과 채광" width="1600" height="900" loading="lazy" decoding="async">
-          </div>
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-site-poster.jpg">
+        <source src="assets/video/hero-site.mp4" type="video/mp4">
+      </video>
     </div>
     <span class="hero-veil" aria-hidden="true"></span>
     <div class="hero-bar" id="heroBar">
           <div class="hero-cap">
             <span class="hero-idx" id="heroIdx">01</span>
             <span>
-              <small id="heroKicker">현장 영상</small>
-              <b id="heroLabel">드론으로 본 3층 · 다락 주택</b>
+              <small id="heroKicker">현장 영상 ① 외관 · 타일 테라스</small>
+              <b id="heroLabel">임원로 114-5, 흰 벽 3층 주택 외관</b>
             </span>
           </div>
           <div class="hero-nav">
             <div class="hero-dots" id="heroDots"></div>
             <div class="hero-arrows">
-              <button class="hero-toggle" type="button" id="heroToggle" aria-label="자동 넘김 일시정지" aria-pressed="false">
+              <button class="hero-toggle" type="button" id="heroToggle" aria-label="현장 영상 일시정지" aria-pressed="false">
                 <svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
                 <svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg>
               </button>
-              <button class="hero-arrow" type="button" id="heroPrev" aria-label="이전 장면 보기"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
-              <button class="hero-arrow" type="button" id="heroNext" aria-label="다음 장면 보기"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <button class="hero-arrow" type="button" id="heroPrev" aria-label="이전 영상 구간 보기"><svg aria-hidden="true"><use href="#i-arrow-l"/></svg></button>
+              <button class="hero-arrow" type="button" id="heroNext" aria-label="다음 영상 구간 보기"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
           </div>
         </div>
@@ -1183,34 +1181,56 @@ button.price-figure:hover img{transform:scale(1.015)}
   </div>
 </section>
 
-<!-- ============ site film ============ -->
-<section class="section film" id="film" aria-label="텔루체 20초 소개 영상">
+<!-- ============ site tour (현장 영상) ============ -->
+<section class="section tour" id="film" aria-label="텔루체 현장 영상 투어">
   <div class="wrap">
-    <div class="film-grid">
-      <div class="film-media" data-reveal>
-        <div class="film-frame" id="filmFrame">
-          <video id="siteFilm" src="assets/teluce-20s.mp4" poster="assets/photos/teluce-20s-poster.jpg" width="1080" height="1920" muted loop playsinline preload="none" aria-label="텔루체 단지 20초 소개 영상 — 외관, 벙커주차, 다락, 거실"></video>
-          <button class="film-state" type="button" id="filmToggle" aria-label="영상 일시정지" aria-pressed="false"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-          <span class="film-badge"><svg aria-hidden="true"><use href="#i-play"/></svg>2026.11 현장 촬영 · 20초</span>
-        </div>
+    <div class="tour-head" data-reveal>
+      <div>
+        <span class="eyebrow">Site Tour</span>
+        <h2 class="title">영상으로 먼저 둘러보는<br><span class="thin">텔루체의 실제 표정</span></h2>
       </div>
-      <div class="film-copy" data-reveal>
-        <span class="eyebrow">Site Film</span>
-        <h2 class="title">20초로 보는<br><span class="thin">텔루체의 하루</span></h2>
-        <p class="lead">외관에서 벙커주차, 다락과 거실까지. 현장에서 직접 찍어 만든 20초짜리 소개 영상입니다. 긴 설명을 읽기 전에, 집의 표정부터 보세요.</p>
-        <div class="film-points">
-          <span><svg aria-hidden="true"><use href="#i-car"/></svg>벙커 주차 — 차는 지하로</span>
-          <span><svg aria-hidden="true"><use href="#i-tree"/></svg>개별 마당 · 텃밭</span>
-          <span><svg aria-hidden="true"><use href="#i-layers"/></svg>실사용 45평 · 다락 11평</span>
-          <span><svg aria-hidden="true"><use href="#i-building"/></svg>철근콘크리트 단독형 17세대</span>
-        </div>
-        <div class="film-actions">
-          <a class="btn btn-gold" href="#booking"><svg aria-hidden="true"><use href="#i-calendar"/></svg>방문 예약하기</a>
-          <a class="btn btn-ghost" href="tel:+821062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>담당 실장 010-6235-6914</a>
-        </div>
-        <p class="film-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>영상은 소리 없이 반복 재생되고, 화면을 누르면 멈춥니다. 영상 속 <b>010-4825-7879</b>는 분양 홍보·예약 안내 번호이며, 이 현장 상담은 위 담당 실장 번호로 연결됩니다.</span></p>
+      <p class="lead">2026년 11월, 임원로 114-5 텔루체 현장에서 직접 촬영한 영상입니다. 흰 벽 3층 주택과 타일 테라스, 잔디 마당과 파란 파라솔, 3층 루프탑까지 — 사진을 넘기기 전에 실제 공간부터 보세요.</p>
+    </div>
+    <div class="tour-stage" data-reveal>
+      <div class="tour-frame" id="filmFrame">
+        <video id="siteFilm" src="assets/video/hero-site.mp4" poster="assets/video/hero-site-poster.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="텔루체 현장 영상 — 외관, 타일 테라스, 잔디 마당, 루프탑"></video>
+        <button class="film-state" type="button" id="filmToggle" aria-label="영상 일시정지" aria-pressed="false"><svg class="i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <span class="tour-badge"><svg aria-hidden="true"><use href="#i-play"/></svg>2026.11 현장 촬영</span>
+      </div>
+      <div class="tour-chapters" id="tourChapters" role="group" aria-label="영상 구간 이동">
+        <button type="button" data-t="0" class="is-active" aria-pressed="true"><b>01</b>외관 · 타일 테라스</button>
+        <button type="button" data-t="4.1" aria-pressed="false"><b>02</b>잔디 마당 · 큰 창</button>
+        <button type="button" data-t="8.2" aria-pressed="false"><b>03</b>3층 · 루프탑</button>
       </div>
     </div>
+    <div class="tour-reel" data-reveal>
+      <figure class="tour-clip">
+        <span class="clip-no">01</span>
+        <video class="tour-clip-video" src="assets/video/clip-01-exterior.mp4" poster="assets/video/clip-01-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="텔루체 외관과 타일 테라스 세로 영상"></video>
+        <figcaption><b>외관 · 타일 테라스</b><small>흰 벽 3층 주택과 붉은 포인트, 소나무와 파란 파라솔</small></figcaption>
+      </figure>
+      <figure class="tour-clip">
+        <span class="clip-no">02</span>
+        <video class="tour-clip-video" src="assets/video/clip-02-garden.mp4" poster="assets/video/clip-02-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="텔루체 잔디 마당과 1층 큰 창 세로 영상"></video>
+        <figcaption><b>잔디 마당 · 큰 창</b><small>1층 거실로 이어진 큰 창과 넓은 타일 테라스</small></figcaption>
+      </figure>
+      <figure class="tour-clip">
+        <span class="clip-no">03</span>
+        <video class="tour-clip-video" src="assets/video/clip-03-rooftop.mp4" poster="assets/video/clip-03-poster.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="텔루체 3층과 루프탑 세로 영상"></video>
+        <figcaption><b>3층 · 루프탑</b><small>뒤로 물러서면 보이는 3층 실루엣과 루프탑 유리 난간</small></figcaption>
+      </figure>
+    </div>
+    <div class="film-points" data-reveal>
+      <span><svg aria-hidden="true"><use href="#i-car"/></svg>벙커 주차 — 차는 지하로</span>
+      <span><svg aria-hidden="true"><use href="#i-tree"/></svg>개별 마당 · 텃밭</span>
+      <span><svg aria-hidden="true"><use href="#i-layers"/></svg>실사용 45평 · 다락 11평</span>
+      <span><svg aria-hidden="true"><use href="#i-building"/></svg>철근콘크리트 단독형 17세대</span>
+    </div>
+    <div class="film-actions" data-reveal>
+      <a class="btn btn-gold" href="#booking"><svg aria-hidden="true"><use href="#i-calendar"/></svg>방문 예약하기</a>
+      <a class="btn btn-ghost" href="tel:+821062356914"><svg aria-hidden="true"><use href="#i-phone"/></svg>담당 실장 010-6235-6914</a>
+    </div>
+    <p class="film-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>모든 영상은 소리 없이 반복 재생되고, 누르면 멈춥니다. 2026년 11월 임원로 114-5 텔루체 현장에서 촬영한 실제 모습이며, 세대별 마감과 마당 구성은 다를 수 있습니다. 상담은 <b>010-6235-6914</b> 직영 실장으로 연결됩니다.</span></p>
   </div>
 </section>
 
@@ -2125,41 +2145,36 @@ button.price-figure:hover img{transform:scale(1.015)}
     revealEls.forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* ---------- hero showcase (video + ken burns) ---------- */
+  /* ---------- hero showcase (현장 영상 · 3구간) ---------- */
   var heroEl = document.querySelector('.hero');
   var heroVideo = document.getElementById('heroVideo');
-  var heroShots = Array.prototype.slice.call(document.querySelectorAll('.hero-shot'));
   var heroDotsBox = document.getElementById('heroDots');
   var heroIdxEl = document.getElementById('heroIdx');
   var heroKickerEl = document.getElementById('heroKicker');
   var heroLabelEl = document.getElementById('heroLabel');
   var heroToggleEl = document.getElementById('heroToggle');
 
-  if (heroEl && heroDotsBox && heroShots.length){
-    var cuts = [{video:true, kicker:'현장 영상', label:'드론으로 본 3층 · 다락 주택', dur:11000}];
-    heroShots.forEach(function(s){
-      cuts.push({video:false, el:s, kicker:s.getAttribute('data-kicker') || '', label:s.getAttribute('data-label') || '', dur:7200});
-    });
-
-    var hIdx = reduced ? 1 : 0;
-    var hTimer = null, hStart = 0, hElapsed = 0;
-    var hUserPaused = reduced, hOffscreen = false, hVisible = true;
+  if (heroEl && heroDotsBox && heroVideo){
+    var heroCuts = [
+      {t:0.0, kicker:'현장 영상 ① 외관 · 타일 테라스', label:'임원로 114-5, 흰 벽 3층 주택 외관', dur:4.1},
+      {t:4.1, kicker:'현장 영상 ② 잔디 마당 · 큰 창', label:'소나무와 파란 파라솔, 1층 큰 창', dur:4.1},
+      {t:8.2, kicker:'현장 영상 ③ 3층 · 루프탑', label:'뒤로 물러서며 본 3층과 루프탑 난간', dur:4.17}
+    ];
+    var hIdx = 0, hUserPaused = reduced, hOffscreen = false;
     var dotEls = [];
-
-    cuts.forEach(function(c, i){
+    heroCuts.forEach(function(c, i){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'hero-dot';
-      b.setAttribute('aria-label', (i + 1) + '번째 장면 — ' + c.label);
-      b.style.setProperty('--d', (c.dur / 1000) + 's');
+      b.setAttribute('aria-label', (i + 1) + '번째 구간 — ' + c.label);
+      b.style.setProperty('--d', c.dur + 's');
       b.appendChild(document.createElement('span')).className = 'fill';
-      b.addEventListener('click', function(){ goTo(i); });
+      b.addEventListener('click', function(){ hUserPaused = false; goTo(i); });
       heroDotsBox.appendChild(b);
       dotEls.push(b);
     });
-
     function paintHero(){
-      var c = cuts[hIdx];
+      var c = heroCuts[hIdx];
       dotEls.forEach(function(d, i){
         d.classList.toggle('is-active', i === hIdx);
         d.classList.toggle('is-done', i < hIdx);
@@ -2169,48 +2184,38 @@ button.price-figure:hover img{transform:scale(1.015)}
       if (heroIdxEl) heroIdxEl.textContent = (hIdx + 1 < 10 ? '0' : '') + (hIdx + 1);
       if (heroKickerEl) heroKickerEl.textContent = c.kicker;
       if (heroLabelEl) heroLabelEl.textContent = c.label;
-      heroShots.forEach(function(s){ s.classList.toggle('is-on', !c.video && s === c.el); });
       heroEl.classList.toggle('is-paused', hUserPaused);
       if (heroToggleEl){
-        heroToggleEl.setAttribute('aria-label', hUserPaused ? '자동 넘김 다시 시작' : '자동 넘김 일시정지');
+        heroToggleEl.setAttribute('aria-label', hUserPaused ? '현장 영상 재생' : '현장 영상 일시정지');
         heroToggleEl.setAttribute('aria-pressed', hUserPaused ? 'true' : 'false');
       }
-      if (heroVideo){
-        if (c.video && !hUserPaused && !reduced && !hOffscreen){
-          var pr = heroVideo.play();
-          if (pr && pr.catch) pr.catch(function(){});
-        }
-        else { heroVideo.pause(); }
-      }
     }
-    function clearHeroTimer(){ if (hTimer){ clearTimeout(hTimer); hTimer = null; } }
-    function scheduleHero(){
-      clearHeroTimer();
-      if (hUserPaused || hOffscreen) return;
-      hStart = (window.performance && performance.now) ? performance.now() : Date.now();
-      hTimer = setTimeout(function(){ goTo(hIdx + 1); }, Math.max(900, cuts[hIdx].dur - hElapsed));
-    }
-    function restartProgress(){
-      dotEls.forEach(function(d){ d.classList.remove('is-active'); });
-      void heroDotsBox.offsetWidth;
-      paintHero();
+    function syncHeroPlayback(){
+      if (!hUserPaused && !reduced && !hOffscreen){
+        var pr = heroVideo.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      } else { heroVideo.pause(); }
     }
     function goTo(i){
-      var len = cuts.length;
+      var len = heroCuts.length;
       hIdx = ((i % len) + len) % len;
-      hElapsed = 0;
+      try { heroVideo.currentTime = heroCuts[hIdx].t + 0.02; } catch(e){}
       paintHero();
-      scheduleHero();
+      syncHeroPlayback();
     }
-
+    heroVideo.addEventListener('timeupdate', function(){
+      var t = heroVideo.currentTime, ni = 0;
+      for (var k = 0; k < heroCuts.length; k++){ if (t + 0.08 >= heroCuts[k].t) ni = k; }
+      if (ni !== hIdx){ hIdx = ni; paintHero(); }
+    });
+    heroVideo.addEventListener('error', function(){ heroVideo.style.display = 'none'; }, true);
     document.getElementById('heroNext').addEventListener('click', function(){ hUserPaused = false; goTo(hIdx + 1); });
     document.getElementById('heroPrev').addEventListener('click', function(){ hUserPaused = false; goTo(hIdx - 1); });
     document.getElementById('heroToggle').addEventListener('click', function(){
       hUserPaused = !hUserPaused;
-      if (hUserPaused){ clearHeroTimer(); paintHero(); }
-      else { hElapsed = 0; restartProgress(); scheduleHero(); }
+      paintHero();
+      syncHeroPlayback();
     });
-
     /* swipe */
     var tX = 0, tY = 0;
     heroEl.addEventListener('touchstart', function(e){
@@ -2218,35 +2223,28 @@ button.price-figure:hover img{transform:scale(1.015)}
     }, {passive:true});
     heroEl.addEventListener('touchend', function(e){
       var t = e.changedTouches[0], dx = t.clientX - tX, dy = t.clientY - tY;
-      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6){ goTo(hIdx + (dx < 0 ? 1 : -1)); }
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6){ hUserPaused = false; goTo(hIdx + (dx < 0 ? 1 : -1)); }
     }, {passive:true});
-
     /* pause when the hero leaves the viewport or the tab is hidden */
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(en){
         hOffscreen = en[0].intersectionRatio < 0.12;
-        if (hOffscreen){ clearHeroTimer(); if (heroVideo) heroVideo.pause(); }
-        else if (!hUserPaused){ hElapsed = 0; restartProgress(); scheduleHero(); }
+        syncHeroPlayback();
       }, {threshold:[0, 0.12]}).observe(document.getElementById('heroMedia') || heroEl);
     }
-    document.addEventListener('visibilitychange', function(){
-      if (document.hidden){ clearHeroTimer(); }
-      else if (!hUserPaused){ hElapsed = 0; restartProgress(); scheduleHero(); }
-    });
-
-    if (heroVideo){
-      heroVideo.addEventListener('error', function(){ heroVideo.style.display = 'none'; }, true);
-    }
+    document.addEventListener('visibilitychange', function(){ syncHeroPlayback(); });
     paintHero();
-    scheduleHero();
+    syncHeroPlayback();
   }
 
-  /* ---------- site film ---------- */
+  /* ---------- site tour (현장 영상 플레이어 + 구간 + 세로 클립) ---------- */
   (function(){
     var vid = document.getElementById('siteFilm');
     var frame = document.getElementById('filmFrame');
     if (!vid || !frame) return;
     var btn = document.getElementById('filmToggle');
+    var chBox = document.getElementById('tourChapters');
+    var chBtns = chBox ? Array.prototype.slice.call(chBox.querySelectorAll('button')) : [];
     var reducedFilm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var userPaused = reducedFilm;
     var offscreen = true;
@@ -2275,6 +2273,26 @@ button.price-figure:hover img{transform:scale(1.015)}
     if (btn) btn.addEventListener('click', function(e){ e.stopPropagation(); toggle(); });
     vid.addEventListener('play', sync);
     vid.addEventListener('pause', sync);
+    function markChapter(t){
+      var active = 0;
+      chBtns.forEach(function(b, i){
+        if (t + 0.08 >= parseFloat(b.getAttribute('data-t') || '0')) active = i;
+      });
+      chBtns.forEach(function(b, i){
+        b.classList.toggle('is-active', i === active);
+        b.setAttribute('aria-pressed', i === active ? 'true' : 'false');
+      });
+    }
+    chBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var t = parseFloat(b.getAttribute('data-t') || '0');
+        try { vid.currentTime = t + 0.02; } catch(e){}
+        markChapter(t);
+        userPaused = false;
+        if (!offscreen){ tryPlay(); }
+      });
+    });
+    vid.addEventListener('timeupdate', function(){ markChapter(vid.currentTime); });
     if ('IntersectionObserver' in window){
       new IntersectionObserver(function(en){
         offscreen = en[0].intersectionRatio < 0.25;
@@ -2284,6 +2302,30 @@ button.price-figure:hover img{transform:scale(1.015)}
     }
     if (!('IntersectionObserver' in window)){ offscreen = false; if (!reducedFilm) tryPlay(); }
     sync();
+  })();
+
+  /* ---------- tour vertical clips: play only while in view ---------- */
+  (function(){
+    var clips = Array.prototype.slice.call(document.querySelectorAll('.tour-clip-video'));
+    if (!clips.length) return;
+    var reducedClips = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function playClip(c){ var pr = c.play(); if (pr && pr.catch) pr.catch(function(){}); }
+    clips.forEach(function(c){
+      c.addEventListener('error', function(){ c.style.display = 'none'; }, true);
+      c.addEventListener('click', function(){
+        if (c.paused){ c.dataset.userPaused = ''; playClip(c); }
+        else { c.dataset.userPaused = '1'; c.pause(); }
+      });
+    });
+    if (reducedClips || !('IntersectionObserver' in window)) return;
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var c = en.target;
+        if (en.intersectionRatio >= 0.35){ if (!c.dataset.userPaused) playClip(c); }
+        else { c.pause(); }
+      });
+    }, {threshold:[0, 0.35]});
+    clips.forEach(function(c){ io2.observe(c); });
   })();
 
   /* ---------- youtube inline player ---------- */
