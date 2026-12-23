@@ -952,6 +952,97 @@ button.price-figure:hover img{transform:scale(1.015)}
 .geo-faq .geo-note{margin:18px 0 0;font-size:12.5px;line-height:1.7;color:#6F6658}
 @media(max-width:820px){.geo-faq{padding:48px 0}.geo-faq .geo-list{grid-template-columns:1fr}}
 </style>
+<style id="hrx-style">
+.hrx{--hx-bg:#FBF7EF;--hx-bg2:#F5EEDF;--hx-card:#FFFFFF;--hx-soft:#F8F2E5;--hx-line:rgba(124,90,34,.17);--hx-ink:#221E19;--hx-sub:#5d5548;--hx-accent:#8A6826;--hx-btn:linear-gradient(180deg,#BE9746,#A47B31);--hx-on-btn:#ffffff;--hx-input:#ffffff;--hx-input-ink:#221E19;--hx-r:2px;--hx-shadow:0 22px 44px -24px rgba(70,50,20,.24);--hx-serif:"Bodoni MT",Didot,"Playfair Display",Georgia,"Noto Serif KR",serif;--hx-sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,Arial,sans-serif}
+/* ===== HRX 2026-12-24 : 10초 미니 계산기 · A vs B 정직 비교표 (scoped) ===== */
+.hrx{position:relative;padding:clamp(48px,6.4vw,88px) 0;border-top:1px solid var(--hx-line);background:var(--hx-bg);color:var(--hx-ink);font-family:var(--hx-sans);font-size:16px;line-height:1.62;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;text-align:left;-webkit-text-size-adjust:100%}
+.hrx *,.hrx *::before,.hrx *::after{box-sizing:border-box}
+.hrx.hrx-alt{background:var(--hx-bg2,var(--hx-soft))}
+.hrx-wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,20px)}
+.hrx-head{max-width:780px;margin:0 0 clamp(20px,2.8vw,30px)}
+.hrx-eyebrow{display:block;margin:0 0 10px;font-family:var(--hx-sans);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;line-height:1.4;color:var(--hx-accent)}
+.hrx-title{margin:0;padding:0;font-family:var(--hx-serif);font-size:clamp(23px,3.3vw,36px);font-weight:700;line-height:1.3;letter-spacing:-.03em;color:var(--hx-ink);word-break:keep-all}
+.hrx-title em{font-style:normal;color:var(--hx-accent)}
+.hrx-lead{margin:12px 0 0;font-size:clamp(13.5px,1.4vw,15.5px);line-height:1.72;color:var(--hx-sub)}
+.hrx-lead b{color:var(--hx-ink);font-weight:700}
+
+/* ---- calculator ---- */
+.hrx-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--hx-card);border:1px solid var(--hx-line);border-radius:var(--hx-r);overflow:hidden;box-shadow:var(--hx-shadow)}
+.hrx-fields{display:grid;gap:14px;align-content:start;padding:clamp(18px,2.4vw,28px);min-width:0}
+.hrx-field{min-width:0}
+.hrx-field>label{display:block;margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1.5;color:var(--hx-sub)}
+.hrx-field>label span{font-weight:500;opacity:.9}
+.hrx-field input,.hrx-field select{display:block;width:100%;height:48px;margin:0;padding:0 12px;border:1px solid var(--hx-line);border-radius:10px;background:var(--hx-input);color:var(--hx-input-ink);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;letter-spacing:-.01em;-webkit-appearance:none;appearance:none}
+.hrx-field select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239a9384' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.hrx-field input:focus,.hrx-field select:focus{outline:2px solid var(--hx-accent);outline-offset:1px;border-color:var(--hx-accent)}
+.hrx-hint{margin:5px 0 0;font-size:11.5px;line-height:1.5;color:var(--hx-sub);opacity:.88}
+.hrx-fixed{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px dashed var(--hx-line);border-radius:10px;background:var(--hx-soft)}
+.hrx-fixed span{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--hx-sub);line-height:1.4}
+.hrx-fixed b{font-size:15px;font-weight:700;line-height:1.45;color:var(--hx-ink)}
+.hrx-out{display:flex;flex-direction:column;min-width:0;padding:clamp(18px,2.4vw,28px);background:var(--hx-soft);border-left:1px solid var(--hx-line)}
+.hrx-out-k{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;line-height:1.4;color:var(--hx-accent)}
+.hrx-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--hx-line)}
+.hrx-row>span{flex:0 1 auto;font-size:13.5px;line-height:1.45;color:var(--hx-sub)}
+.hrx-row>span small{display:block;font-size:11px;font-weight:500;opacity:.88}
+.hrx-row>b{flex:0 0 auto;max-width:64%;text-align:right;font-size:15.5px;font-weight:700;line-height:1.4;color:var(--hx-ink);font-variant-numeric:tabular-nums}
+.hrx-row.hrx-main{align-items:flex-end;border-bottom:0;padding-top:12px}
+.hrx-row.hrx-main>span{font-size:13.5px;font-weight:700;color:var(--hx-ink)}
+.hrx-row.hrx-main>b{font-size:clamp(19px,2.2vw,24px);color:var(--hx-accent);letter-spacing:-.02em}
+.hrx-note{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:var(--hx-sub)}
+.hrx-fine{margin:6px 0 0;font-size:11.5px;line-height:1.65;color:var(--hx-sub)}
+.hrx-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:16px;padding:12px 16px;border:0;border-radius:12px;background:var(--hx-btn,var(--hx-accent));color:var(--hx-on-btn,#fff);font-family:inherit;font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.01em;text-align:center;white-space:normal;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:filter .15s ease,transform .15s ease}
+.hrx-btn:hover{filter:brightness(1.07)}
+.hrx-btn:active{transform:scale(.985)}
+.hrx-btn:focus-visible{outline:2px solid var(--hx-accent);outline-offset:3px}
+
+/* ---- A vs B table ---- */
+.hrx-box{background:var(--hx-card);border:1px solid var(--hx-line);border-radius:var(--hx-r);overflow:hidden;box-shadow:var(--hx-shadow)}
+.hrx-table{width:100%;margin:0;border-collapse:collapse;table-layout:fixed;font-family:var(--hx-sans);font-size:14px;line-height:1.62;letter-spacing:-.01em}
+.hrx-table th,.hrx-table td{padding:13px 14px;border-bottom:1px solid var(--hx-line);text-align:left;vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.hrx-table tr:last-child th,.hrx-table tr:last-child td{border-bottom:0}
+.hrx-table thead th{padding-top:16px;padding-bottom:14px;background:var(--hx-soft);color:var(--hx-ink);font-family:var(--hx-serif);font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.02em}
+.hrx-table thead th:first-child{width:17%;font-family:var(--hx-sans);font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--hx-sub)}
+.hrx-table thead th.hrx-colA,.hrx-table thead th.hrx-colB{width:41.5%}
+.hrx-table thead th.hrx-colA{border-left:1px solid var(--hx-line)}
+.hrx-table thead th.hrx-colB{border-left:1px solid var(--hx-line)}
+.hrx-table thead th small{display:block;margin-top:3px;font-family:var(--hx-sans);font-size:11.5px;font-weight:600;letter-spacing:0;line-height:1.45;color:var(--hx-accent)}
+.hrx-table tbody th{font-size:12.5px;font-weight:700;line-height:1.5;color:var(--hx-sub)}
+.hrx-table tbody td{font-size:14px;color:var(--hx-ink)}
+.hrx-table tbody td+td{border-left:1px solid var(--hx-line)}
+.hrx-table tbody td b{font-weight:700;color:var(--hx-ink)}
+.hrx-table tbody td .hrx-price{display:block;margin-bottom:2px;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--hx-accent)}
+.hrx-vs-fine{margin:12px 0 0;font-size:11.5px;line-height:1.7;color:var(--hx-sub)}
+
+/* ---- reserve anchor + footer link ---- */
+.hrx-anchor{display:block;height:0;overflow:hidden;scroll-margin-top:96px}
+.hrx-biz{margin:0;padding:14px 16px 0;text-align:center;font-size:11px;line-height:1.6;letter-spacing:.01em;opacity:.62}
+.hrx-biz a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+@media (max-width:760px){
+  .hrx-card{grid-template-columns:minmax(0,1fr)}
+  .hrx-out{border-left:0;border-top:1px solid var(--hx-line)}
+}
+@media (max-width:700px){
+  .hrx-wrap{padding:0 16px}
+  .hrx-table{font-size:12.5px}
+  .hrx-table th,.hrx-table td{padding:10px 8px}
+  .hrx-table thead th{font-size:13px;padding-top:12px;padding-bottom:11px}
+  .hrx-table thead th:first-child{width:58px;font-size:10px;letter-spacing:.04em}
+  .hrx-table thead th.hrx-colA,.hrx-table thead th.hrx-colB{width:auto}
+  .hrx-table thead th small{font-size:10.5px}
+  .hrx-table tbody th{font-size:11px}
+  .hrx-table tbody td{font-size:12.5px}
+  .hrx-table tbody td .hrx-price{font-size:13px}
+  .hrx-row>span{font-size:13px}
+  .hrx-row>b{font-size:14.5px}
+  .hrx-row.hrx-main>b{font-size:20px}
+}
+@media (max-width:400px){
+  .hrx-table th,.hrx-table td{padding:9px 7px}
+  .hrx-table thead th:first-child{width:52px}
+}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -1847,6 +1938,92 @@ button.price-figure:hover img{transform:scale(1.015)}
   </div>
 </section>
 
+<!-- ===== HRX 2026-12-24 : 10초 미니 계산기 ===== -->
+<section class="hrx hrx-calc" id="hrx-calc" data-options='[{"l":"45평 지상 주차형 · 6억 5,000만 원","p":65000},{"l":"45평 벙커 주차형 · 6억 9,000만 원","p":69000}]' data-fine="※ 지상 주차 6억 5,000만 원 · 벙커 주차 6억 9,000만 원(세대별 정찰제, 최고 7억 4,000만 원) 기준. 실입주금은 3억 원대부터이며 대출 조건에 따라 달라집니다.">
+  <div class="hrx-wrap">
+    <div class="hrx-head">
+      <span class="hrx-eyebrow">10-Second Calculator</span>
+      <h2 class="hrx-title">10초 <em>실입주금·대출·취등록세</em> 미니 계산기</h2>
+      <p class="hrx-lead">타입을 고르고 보유 현금만 입력해 보세요. <b>공식 분양가표(정찰제)</b> 기준으로 예상 대출액·취등록세·월 원리금 상환액을 바로 계산해 드립니다.</p>
+    </div>
+    <div class="hrx-card">
+      <div class="hrx-fields">
+        <div class="hrx-field">
+          <label for="hrxType">기준 타입</label>
+          <select id="hrxType">
+            <option value="0" selected>45평 지상 주차형 · 6억 5,000만 원</option>
+            <option value="1">45평 벙커 주차형 · 6억 9,000만 원</option>
+          </select>
+        </div>
+        <div class="hrx-field">
+          <label for="hrxCash">보유 현금 <span>(만 원)</span></label>
+          <input id="hrxCash" type="number" inputmode="numeric" min="0" step="100" value="10000" autocomplete="off">
+          <p class="hrx-hint">만 원 단위로 입력 · 예: 1억 원 = 10000</p>
+        </div>
+        <div class="hrx-field">
+          <label for="hrxRate">예상 대출 금리 <span>(연 %)</span></label>
+          <input id="hrxRate" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="4.0" autocomplete="off">
+        </div>
+        <div class="hrx-field">
+          <label for="hrxTerm">상환 기간</label>
+          <select id="hrxTerm">
+            <option value="10">10년</option>
+            <option value="15">15년</option>
+            <option value="20">20년</option>
+            <option value="30" selected>30년</option>
+            <option value="40">40년</option>
+          </select>
+        </div>
+      </div>
+      <div class="hrx-out" aria-live="polite">
+        <p class="hrx-out-k">예상 결과</p>
+        <div class="hrx-row"><span>기준 분양가</span><b id="hrxPrice">6억 5,000만 원</b></div>
+        <div class="hrx-row"><span>예상 대출액</span><b id="hrxLoan">약 5억 5,000만 원</b></div>
+        <div class="hrx-row"><span>예상 취등록세<small id="hrxTaxSmall">1주택 기준 간이 1.1%</small></span><b id="hrxTax">약 715만 원</b></div>
+        <div class="hrx-row hrx-main"><span>예상 월 원리금 상환액</span><b id="hrxPay">약 263만 원</b></div>
+        <p class="hrx-note" id="hrxPayNote">30년 · 연 4.0% 원리금균등 기준</p>
+        <p class="hrx-note" id="hrxTaxNote">취득가액의 1.1%로 계산 · 감면·중과·보유 주택 수에 따라 달라질 수 있습니다.</p>
+        <p class="hrx-note">※ 간이 추정치, 실제 세율·한도는 조건별 상이</p>
+        <p class="hrx-fine" id="hrxFine">※ 지상 주차 6억 5,000만 원 · 벙커 주차 6억 9,000만 원(세대별 정찰제, 최고 7억 4,000만 원) 기준. 실입주금은 3억 원대부터이며 대출 조건에 따라 달라집니다.</p>
+        <button type="button" class="hrx-btn" id="hrxGo">방문 시 정확한 자금표·금융 조건 상담 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HRX 2026-12-24 : A vs B 정직 비교표 ===== -->
+<section class="hrx hrx-alt hrx-vs" id="hrx-vs">
+  <div class="hrx-wrap">
+    <div class="hrx-head">
+      <span class="hrx-eyebrow">A vs B · 정직 비교</span>
+      <h2 class="hrx-title">45평 지상형 <em>vs</em> 45평 벙커형</h2>
+      <p class="hrx-lead">본동 34평에 다락 약 11평, 실사용 45평은 같습니다. 다른 것은 주차 방식과 분양가입니다.</p>
+    </div>
+    <div class="hrx-box">
+      <table class="hrx-table" aria-label="45평 지상 주차형과 벙커 주차형 비교표">
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col" class="hrx-colA">45평 지상 주차형<small>6억 5,000만 원</small></th>
+            <th scope="col" class="hrx-colB">45평 벙커 주차형<small>6억 9,000만 원 ~ 7억 4,000만 원</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">분양가</th><td><span class="hrx-price">6억 5,000만 원</span>세대별 정찰제</td><td><span class="hrx-price">6억 9,000만 원 ~</span>최고 7억 4,000만 원 · 세대별 정찰제</td></tr>
+          <tr><th scope="row">주차</th><td>단지 지상 주차</td><td>1층 독립 벙커주차장 (세대별)</td></tr>
+          <tr><th scope="row">동선·날씨</th><td>지상 주차 후 현관 이동</td><td>주차장에서 바로 실내 연결 · 비를 맞지 않음</td></tr>
+          <tr><th scope="row">면적</th><td>본동 34평 + 다락 약 11평 = 실사용 45평</td><td>본동 34평 + 다락 약 11평 = 실사용 45평</td></tr>
+          <tr><th scope="row">활용</th><td>—</td><td>캠핑 장비·취미 용품을 두는 개인 창고로도 활용</td></tr>
+          <tr><th scope="row">공통</th><td>철근콘크리트 단독형 · 개별 마당·루프탑 · 100% 사전예약제</td><td>철근콘크리트 단독형 · 개별 마당·루프탑 · 100% 사전예약제</td></tr>
+          <tr><th scope="row">이런 분께</th><td><b>초기 자금을 4,000만 원 이상 아끼고 싶은 분</b></td><td><b>차 보호와 비 오는 날 편의를 우선하는 분</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hrx-vs-fine">※ 표시 금액은 공식 분양가표 기준 정찰제이며, 세대별 대지·마감에 따라 달라질 수 있습니다. 방문은 100% 사전예약제로 운영합니다.</p>
+  </div>
+</section>
+<div id="reserve" class="hrx-anchor" aria-hidden="true"></div>
+
 <!-- ============ booking ============ -->
 <section class="section booking" id="booking">
   <div class="wrap">
@@ -1856,6 +2033,7 @@ button.price-figure:hover img{transform:scale(1.015)}
       <p class="lead">텔루체는 100% 사전 예약제로 운영됩니다. 달력에서 방문 희망일과 시간대를 고르고 내용을 확인하시면 문자로 예약 내용을 보내드립니다. 담당자 확인 후 확정 연락을 드립니다.</p>
       <p class="lead booking-lead-sub"><b>신규 모델하우스(구경하는 집)</b> 관람도 같은 방법으로 신청하실 수 있습니다.</p>
       <p class="lead booking-lead-sub"><b>홈페이지 사전 방문예약 고객님께 별도 특별 혜택을 안내해 드립니다.</b></p>
+      <p class="lead booking-lead-sub">예약 확인 시 평형별 자금표·현장 방문 체크리스트를 함께 안내해 드립니다.</p>
       <p class="lead booking-lead-sub"><b>오시는 길</b> — 지도에 ‘텔루체 분양사무실’로 검색하면 단지 입구 쪽으로 안내되는 경우가 종종 있습니다. 주소 <b>‘경기도 용인시 처인구 임원로 114-5’</b>를 찍고 오시면 <b>직영 모델하우스(구경하는 집)</b>이고, 직영 분양팀이 직접 상담해 드립니다.</p>
       <p class="lead booking-lead-sub"><b>방문 상담 예약 시 소정의 사은품(기프트)을 드립니다.</b> 예약 후 방문하시면 현장에서 바로 전달드립니다.</p>
       <p class="talk-note"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>전화가 어려우시면 네이버 톡톡 1:1 채팅으로도 예약·잔여 세대 확인이 가능합니다. <a href="https://talk.naver.com/ct/wfuyhez" target="_blank" rel="noopener"><b>톡톡으로 상담하기</b></a></span></p>
@@ -2061,6 +2239,7 @@ button.price-figure:hover img{transform:scale(1.015)}
       <p class="disc">사진은 현장에서 촬영한 실제 세대이며, ※ 일부 연출 이미지가 포함되어 있습니다. 세대별 마감·가구·마당 구성은 다를 수 있습니다. 면적·분양가·분양 현황은 상담 시점에 따라 달라질 수 있으므로 방문 전 확인해 주세요.</p>
     </div>
   </div>
+  <p class="hrx-biz"><a href="https://townhouseteluce-dotcom.github.io/marketing-event/" target="_blank" rel="noopener">분양 마케팅·홈페이지 문의 →</a></p>
 </footer>
 
 <div class="mobile-bar">
@@ -2519,6 +2698,72 @@ button.price-figure:hover img{transform:scale(1.015)}
     if (!hiddenToday()) setTimeout(openPop, 900);
   })();
 })();
+</script>
+<script id="hrx-script">
+(function () {
+  var root = document.getElementById('hrx-calc');
+  if (!root) return;
+  var opts = [];
+  try { opts = JSON.parse(root.getAttribute('data-options') || '[]'); } catch (e) { opts = []; }
+  if (!opts.length) return;
+  function $(id) { return document.getElementById(id); }
+  var typeSel = $('hrxType'), cashEl = $('hrxCash'), rateEl = $('hrxRate'), termEl = $('hrxTerm');
+  var outPrice = $('hrxPrice'), outLoan = $('hrxLoan'), outTax = $('hrxTax'), outPay = $('hrxPay');
+  var outPayNote = $('hrxPayNote'), outTaxNote = $('hrxTaxNote'), outTaxSmall = $('hrxTaxSmall');
+  var leaseText = root.getAttribute('data-lease') || '임대차 계약이라 취득세 대상이 아닙니다';
+  var fine = root.getAttribute('data-fine') || '';
+  var outFine = $('hrxFine');
+  if (outFine) outFine.textContent = fine;
+
+  function won(m) {
+    m = Math.round(m || 0);
+    if (m <= 0) return '0원';
+    var e = Math.floor(m / 10000), r = m % 10000, s = '';
+    if (e > 0) s += e.toLocaleString('ko-KR') + '억 ';
+    if (r > 0) s += r.toLocaleString('ko-KR') + '만 ';
+    return (s + '원').replace(/\s+/g, ' ').trim();
+  }
+  function calc() {
+    var o = opts[typeSel ? typeSel.selectedIndex : 0] || opts[0];
+    var price = Number(o.p) || 0;
+    var taxOn = o.tax !== false;
+    var cash = Math.max(0, parseFloat(cashEl && cashEl.value) || 0);
+    var rate = Math.max(0, parseFloat(rateEl && rateEl.value) || 0);
+    var years = parseInt(termEl && termEl.value, 10) || 30;
+    var loan = Math.max(0, price - cash);
+    var tax = price * 0.011;
+    var n = years * 12, mr = rate / 100 / 12, pay = 0;
+    if (loan > 0) {
+      pay = mr > 0 ? loan * mr * Math.pow(1 + mr, n) / (Math.pow(1 + mr, n) - 1) : loan / n;
+    }
+    if (outPrice) outPrice.textContent = won(price);
+    if (outLoan) outLoan.textContent = loan > 0 ? '약 ' + won(loan) : '없음 (보유 현금으로 충당)';
+    if (taxOn) {
+      if (outTax) outTax.textContent = '약 ' + won(tax);
+      if (outTaxSmall) outTaxSmall.textContent = '1주택 기준 간이 1.1%';
+      if (outTaxNote) outTaxNote.textContent = '취득가액의 1.1%로 계산 · 감면·중과·보유 주택 수에 따라 달라질 수 있습니다.';
+    } else {
+      if (outTax) outTax.textContent = '해당 없음';
+      if (outTaxSmall) outTaxSmall.textContent = '임대차 계약 · 취득세 대상 아님';
+      if (outTaxNote) outTaxNote.textContent = leaseText + ' · 매매로 취득 시 간이 1.1% ≈ ' + won(tax);
+    }
+    if (outPay) outPay.textContent = loan > 0 ? '약 ' + won(pay) : '0원';
+    if (outPayNote) outPayNote.textContent = years + '년 · 연 ' + (Math.round(rate * 10) / 10).toFixed(1) + '% 원리금균등 기준' + (loan <= 0 ? ' · 대출 없음' : '');
+  }
+  [typeSel, cashEl, rateEl, termEl].forEach(function (el) {
+    if (el) { el.addEventListener('input', calc); el.addEventListener('change', calc); }
+  });
+  calc();
+  var go = document.getElementById('hrxGo');
+  if (go) {
+    go.addEventListener('click', function () {
+      var t = document.getElementById('reserve');
+      if (!t) return;
+      try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { location.hash = '#reserve'; }
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
