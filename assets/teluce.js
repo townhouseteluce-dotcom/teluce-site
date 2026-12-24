@@ -566,4 +566,226 @@
 
     if (!hidden()) openPop();
   })();
+
+  /* ---------- 방문 예약 즉시 모달 (#bookModal — 모든 '방문 예약' 버튼에서 그 자리에서 열림, 2026-12-24g) ---------- */
+  (function(){
+    if (document.getElementById('bookModal')) return;
+    var PHONE = '+821062356914';
+    var PHONE_TEXT = '010-6235-6914';
+    var OWNER_TEL = '+821048257879';
+    var OWNER_TEXT = '010-4825-7879';
+    var WEEK = ['일','월','화','수','목','금','토'];
+
+    var pop = document.createElement('div');
+    pop.className = 'bm-pop';
+    pop.id = 'bookModal';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-modal', 'true');
+    pop.setAttribute('aria-labelledby', 'bookModalTitle');
+    pop.setAttribute('aria-describedby', 'bookModalDesc');
+    pop.innerHTML = [
+      '<div class="bm-card" id="bookModalCard" tabindex="-1">',
+      '  <button class="bm-x" id="bookModalX" type="button" aria-label="방문 예약 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>',
+      '  <span class="bm-badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>직영 모델하우스 · 100% 사전예약제</span>',
+      '  <h2 class="bm-title" id="bookModalTitle">방문 예약 — <em>문자 한 통이면 끝</em></h2>',
+      '  <p class="bm-desc" id="bookModalDesc">경기도 용인시 처인구 <b>임원로 114-5</b>, 노란 ‘구경하는 집’ 현수막이 걸린 <b>직영 모델하우스</b>입니다. 방문은 <b>100% 사전예약제</b>입니다.<b class="bm-gift">사전예약 방문 시 소정의 사은품 증정</b></p>',
+      '  <div class="bm-form">',
+      '    <div class="bm-row2">',
+      '      <div class="field"><label for="bmName">성함 <span class="req">*</span></label><input id="bmName" type="text" autocomplete="name" placeholder="홍길동"></div>',
+      '      <div class="field"><label for="bmPhone">연락처 <span class="req">*</span></label><input id="bmPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>',
+      '    </div>',
+      '    <div class="field"><label for="bmDate">방문 희망일 <span class="opt">선택 · 오늘 이후</span></label><input id="bmDate" type="date"></div>',
+      '  </div>',
+      '  <p class="bm-err" id="bmErr" role="alert"></p>',
+      '  <a class="btn btn-gold bm-sms" id="bmSms" href="sms:' + PHONE + '"><svg aria-hidden="true"><use href="#i-sms"/></svg>문자로 예약하기 · ' + PHONE_TEXT + '</a>',
+      '  <p class="bm-toast" id="bmToast" role="status" aria-live="polite">문자 앱을 여는 중… 안 열리면 아래 문구 복사 후 전송해 주세요</p>',
+      '  <div class="bm-tels">',
+      '    <a class="btn btn-ghost" href="tel:' + PHONE + '"><svg aria-hidden="true"><use href="#i-phone"/></svg>전화 직통 ' + PHONE_TEXT + '</a>',
+      '    <a class="btn btn-ghost" href="tel:' + OWNER_TEL + '"><svg aria-hidden="true"><use href="#i-phone"/></svg>대표 ' + OWNER_TEXT + '</a>',
+      '  </div>',
+      '  <div class="bm-copy-row">',
+      '    <button class="bm-copy" id="bmCopy" type="button">예약 문구 복사</button>',
+      '    <span class="copy-ok" id="bmCopyOk">복사되었습니다.</span>',
+      '  </div>',
+      '  <pre class="bm-preview" id="bmPreview" aria-label="문자로 보낼 예약 문구"></pre>',
+      '  <p class="bm-note">사이트에는 저장되지 않습니다. 확정은 담당자 확인 후 문자·전화로 안내드립니다.</p>',
+      '  <a class="bm-more" id="bmMore" href="/contact/#booking">달력으로 시간까지 자세히 예약하기 →</a>',
+      '</div>'
+    ].join('');
+    document.body.appendChild(pop);
+
+    var card = document.getElementById('bookModalCard');
+    var xBtn = document.getElementById('bookModalX');
+    var nameEl = document.getElementById('bmName');
+    var phoneEl = document.getElementById('bmPhone');
+    var dateEl = document.getElementById('bmDate');
+    var errEl = document.getElementById('bmErr');
+    var smsBtn = document.getElementById('bmSms');
+    var toastEl = document.getElementById('bmToast');
+    var copyBtn = document.getElementById('bmCopy');
+    var copyOk = document.getElementById('bmCopyOk');
+    var previewEl = document.getElementById('bmPreview');
+    var moreLink = document.getElementById('bmMore');
+
+    var isContactPage = /\/contact\/?$/.test(location.pathname);
+    if (isContactPage && moreLink) moreLink.setAttribute('href', '#booking');
+
+    function pad(n){ return n < 10 ? '0' + n : '' + n; }
+    function ymd(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (dateEl){
+      try { dateEl.min = ymd(today); } catch(e){}
+    }
+    function dateLabel(v){
+      if (!v) return '미정 (상담 후 조율)';
+      var p = String(v).split('-');
+      if (p.length !== 3) return v;
+      var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+      if (isNaN(d.getTime())) return v;
+      return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WEEK[d.getDay()] + ')';
+    }
+    function buildText(){
+      var name = (nameEl.value || '').trim();
+      var phone = (phoneEl.value || '').trim();
+      return [
+        '[텔루체 방문 예약]',
+        '현장: 용인 고림동 텔루체 타운하우스 · 임원로 114-5 직영 모델하우스(구경하는 집)',
+        '성함: ' + (name || '(미입력)'),
+        '연락처: ' + (phone || '(미입력)'),
+        '방문 희망일: ' + dateLabel(dateEl ? dateEl.value : ''),
+        '방문 전 꼭 연락(사전예약) 부탁드립니다. 사전예약 방문 시 소정의 사은품 증정.'
+      ].join('\n');
+    }
+    function sync(){
+      var text = buildText();
+      smsBtn.setAttribute('href', 'sms:' + PHONE + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(text));
+      if (previewEl) previewEl.textContent = text;
+    }
+    function mark(el, on){ if (el) el.style.borderColor = on ? '#E08A63' : ''; }
+    function validate(){
+      var name = (nameEl.value || '').trim();
+      var phone = (phoneEl.value || '').trim();
+      var noName = !name;
+      var badPhone = !/^[0-9+\-\s()]{8,}$/.test(phone);
+      var badDate = false;
+      if (dateEl && dateEl.value){
+        var dv = new Date(dateEl.value + 'T00:00:00');
+        if (!isNaN(dv.getTime()) && dv.getTime() < today.getTime()) badDate = true;
+      }
+      mark(nameEl, noName);
+      mark(phoneEl, badPhone);
+      mark(dateEl, badDate);
+      if (errEl){
+        if (noName){ errEl.textContent = '성함을 입력해 주세요.'; errEl.classList.add('on'); }
+        else if (badPhone){ errEl.textContent = '연락처를 010-0000-0000 형식으로 확인해 주세요.'; errEl.classList.add('on'); }
+        else if (badDate){ errEl.textContent = '방문 희망일은 오늘 이후로 골라 주세요.'; errEl.classList.add('on'); }
+        else { errEl.classList.remove('on'); errEl.textContent = ''; }
+      }
+      return { ok: !(noName || badPhone || badDate), focus: noName ? nameEl : (badPhone ? phoneEl : dateEl) };
+    }
+
+    var lastFocus = null;
+    function openModal(){
+      var dp = document.getElementById('directPop');
+      if (dp && dp.classList.contains('open')) dp.classList.remove('open');
+      var dr = document.getElementById('chDrawer');
+      if (dr && dr.classList.contains('open')) dr.classList.remove('open');
+      var sc = document.getElementById('chScrim');
+      if (sc) sc.classList.remove('open');
+      lastFocus = document.activeElement;
+      pop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (toastEl) toastEl.classList.remove('on');
+      sync();
+      try { card.focus({preventScroll:true}); } catch(e){ card.focus(); }
+    }
+    function closeModal(){
+      if (!pop.classList.contains('open')) return;
+      pop.classList.remove('open');
+      var dr = document.getElementById('chDrawer');
+      document.body.style.overflow = (dr && dr.classList.contains('open')) ? 'hidden' : '';
+      if (toastEl) toastEl.classList.remove('on');
+      if (lastFocus && lastFocus.focus){ try { lastFocus.focus({preventScroll:true}); } catch(e){} }
+      lastFocus = null;
+    }
+
+    xBtn.addEventListener('click', closeModal);
+    pop.addEventListener('click', function(e){ if (e.target === pop) closeModal(); });
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && pop.classList.contains('open')) closeModal();
+    });
+    pop.addEventListener('keydown', function(e){
+      if (e.key !== 'Tab' || !card) return;
+      var f = card.querySelectorAll('button, a[href], input, select, textarea');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+
+    [nameEl, phoneEl, dateEl].forEach(function(el){
+      if (!el) return;
+      el.addEventListener('input', function(){ sync(); if (errEl && errEl.classList.contains('on')) validate(); });
+      el.addEventListener('change', sync);
+    });
+
+    smsBtn.addEventListener('click', function(e){
+      var v = validate();
+      if (!v.ok){
+        e.preventDefault();
+        if (v.focus && v.focus.focus) v.focus.focus();
+        return;
+      }
+      sync();
+      if (toastEl) toastEl.classList.add('on');
+    });
+
+    copyBtn.addEventListener('click', function(){
+      var text = buildText();
+      function done(){
+        if (!copyOk) return;
+        copyOk.classList.add('on');
+        setTimeout(function(){ copyOk.classList.remove('on'); }, 2200);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); }
+        catch(err){ alert('복사가 지원되지 않는 환경입니다. 아래 문구를 길게 눌러 복사해 주세요.'); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+
+    moreLink.addEventListener('click', function(e){
+      if (!isContactPage) return;
+      e.preventDefault();
+      closeModal();
+      var t = document.getElementById('booking');
+      if (t){
+        try { t.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(err){ location.hash = '#booking'; }
+      }
+    });
+
+    /* 모든 '방문 예약' 링크(/contact/) → 페이지 이동 대신 이 자리에서 모달 */
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      if (!/^\/contact\/?(#.*)?$/.test(href)) return;
+      var t = (a.textContent || '').replace(/\s+/g, '');
+      if (t.indexOf('방문예약') === -1) return;
+      e.preventDefault();
+      openModal();
+    });
+
+    sync();
+  })();
 })();
