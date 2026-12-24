@@ -935,6 +935,7 @@ html{scroll-padding-top:calc(var(--ch-tot) + 12px)}
 .cf-links a{padding:4px 0;color:var(--ink-2)}
 .cf-links a:hover{color:var(--gold-deep)}
 .cf-legal{font-size:11.5px;color:var(--muted);line-height:1.65}
+.cf-biz{font-size:11.5px;color:var(--muted);line-height:1.65;padding-top:8px;border-top:1px solid rgba(124,90,34,.14)}
 .cf-copy{font-size:11.5px;color:var(--muted)}
 
 /* ---------- fixed bottom bar ---------- */
