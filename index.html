@@ -82,7 +82,7 @@
 }
 </script>
 <script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="/assets/teluce.css?v=20261224a">
+<link rel="stylesheet" href="/assets/teluce.css?v=20261224b">
 </head>
 <body class="has-ch">
 <a class="skip" href="#main">본문 바로가기</a>
@@ -118,6 +118,9 @@
   <path d="M22 16.9v15" stroke="#A57C33" stroke-width="2.1" stroke-linecap="round"/>
   <path d="M8 38h28" stroke="#A57C33" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
 </symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.2l-7.4 7.4a1.8 1.8 0 0 1-2.6 0L3 13V3h10l7.6 7.6a1.8 1.8 0 0 1 0 2.6z"/><circle cx="7.6" cy="7.6" r="1.3"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5a2 2 0 0 1 2-2h2l1.4-2h6.2l1.4 2h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-9z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.8" width="14" height="18.4" rx="2"/><rect x="8" y="5.8" width="8" height="3.4" rx=".6"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 17h.01M12 17h.01M15.5 17h.01"/></symbol>
 </defs></svg>
 
 <header class="ch" id="ch">
@@ -136,6 +139,17 @@
     <div class="ch-right">
       <a class="ch-tel" href="tel:+821062356914">010-6235-6914</a>
       <button class="ch-burger" id="chBurger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="chDrawer"><span></span></button>
+    </div>
+  </div>
+  <div class="ch-tabs">
+    <div class="ch-tabs-in">
+      <nav aria-label="컴팩트 메뉴 탭">
+        <a href="/price/">평형·분양가</a>
+        <a href="/location/">입지 환경</a>
+        <a href="/gallery/">갤러리</a>
+        <a href="/faq/">계산기·FAQ</a>
+        <a href="/contact/">분양 문의</a>
+      </nav>
     </div>
   </div>
 </header>
@@ -194,11 +208,31 @@
 
 <section class="m-sec" aria-label="메뉴 바로가기">
   <div class="m-wrap m-tile-grid">
-    <a class="m-tile" href="/price/"><b>평형·공식 분양가표</b><small>17세대 현황 · 가격표</small><span class="ar" aria-hidden="true">→</span></a>
-    <a class="m-tile" href="/location/"><b>입지·교통·학군 환경</b><small>보평역 · 성산초 · 보평3지구</small><span class="ar" aria-hidden="true">→</span></a>
-    <a class="m-tile" href="/gallery/"><b>현장 사진·영상 갤러리</b><small>화보컷 · 현장 영상 3편</small><span class="ar" aria-hidden="true">→</span></a>
-    <a class="m-tile" href="/faq/"><b>실입주금 계산기·FAQ</b><small>10초 계산 · 자주 묻는 질문</small><span class="ar" aria-hidden="true">→</span></a>
-    <a class="m-tile" href="/contact/"><b>직영 방문 예약·분양 문의</b><small>달력·시간대 선택 · 문자 예약</small><span class="ar" aria-hidden="true">→</span></a>
+    <a class="m-tile" href="/price/">
+      <span class="m-tile-top"><span class="m-tile-ico"><svg aria-hidden="true"><use href="#i-tag"/></svg></span><span class="ar" aria-hidden="true">›</span></span>
+      <b>평형·공식 분양가표</b>
+      <small>17세대 현황 · 가격표</small>
+    </a>
+    <a class="m-tile" href="/location/">
+      <span class="m-tile-top"><span class="m-tile-ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span class="ar" aria-hidden="true">›</span></span>
+      <b>입지·교통·학군 환경</b>
+      <small>보평역 · 성산초 · 보평3지구</small>
+    </a>
+    <a class="m-tile" href="/gallery/">
+      <span class="m-tile-top"><span class="m-tile-ico"><svg aria-hidden="true"><use href="#i-camera"/></svg></span><span class="ar" aria-hidden="true">›</span></span>
+      <b>현장 사진·영상 갤러리</b>
+      <small>화보컷 · 현장 영상 3편</small>
+    </a>
+    <a class="m-tile" href="/faq/">
+      <span class="m-tile-top"><span class="m-tile-ico"><svg aria-hidden="true"><use href="#i-calc"/></svg></span><span class="ar" aria-hidden="true">›</span></span>
+      <b>실입주금 계산기·FAQ</b>
+      <small>10초 계산 · 자주 묻는 질문</small>
+    </a>
+    <a class="m-tile is-cta" href="/contact/">
+      <span class="m-tile-top"><span class="m-tile-ico"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span><span class="ar" aria-hidden="true">›</span></span>
+      <b>직영 방문 예약·분양 문의</b>
+      <small>달력·시간대 선택 · 문자 예약</small>
+    </a>
   </div>
 </section>
 
