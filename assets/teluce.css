@@ -1172,3 +1172,44 @@ a.m-sum small{font-size:12px;color:var(--muted);line-height:1.4}
 .booking-gift svg{width:17px;height:17px;flex:none;margin-top:3px;color:#B8860B}
 .booking-gift b{font-weight:800;color:#7E5A08}
 @media(max-width:640px){.booking-gift{font-size:14px;padding:11px 13px}}
+
+/* ---------- 메인: 최신 매거진 3편 + 초간편 관심고객등록·방문예약 (2026-12-24f) ---------- */
+.m-mag-grid{display:grid;grid-template-columns:1fr;gap:9px}
+@media(min-width:760px){.m-mag-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.m-mag-card{display:flex;flex-direction:column;gap:6px;padding:13px 14px 12px;border:1px solid rgba(150,105,10,.28);border-radius:10px;background:#FFFFFF;box-shadow:0 2px 8px rgba(45,35,15,.06);-webkit-tap-highlight-color:transparent;transition:transform .16s,border-color .16s,box-shadow .16s}
+.m-mag-card:hover{transform:translateY(-2px);border-color:#B8860B;box-shadow:0 12px 22px -16px rgba(90,64,20,.5)}
+.m-mag-card:active{transform:scale(.985)}
+.m-mag-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.m-mag-chip{font-size:11px;font-weight:800;letter-spacing:-.01em;padding:3px 8px;border-radius:999px;background:#FFF1CB;border:1px solid rgba(184,134,11,.4);color:#7E5A08;white-space:nowrap}
+.m-mag-top time{font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.m-mag-card b{font-size:14.5px;font-weight:800;letter-spacing:-.035em;line-height:1.42;color:#181512;word-break:keep-all}
+.m-mag-card p{font-size:12.5px;color:var(--muted);line-height:1.6;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.m-mag-go{margin-top:auto;padding-top:4px;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#7E5A08}
+.m-mag-go i{font-style:normal;transition:transform .16s}
+.m-mag-card:hover .m-mag-go i{transform:translateX(3px)}
+.m-mag-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.m-mag-tags a{font-size:12px;font-weight:700;letter-spacing:-.02em;padding:6px 10px;border:1px solid var(--line-gold);border-radius:999px;background:#FCF8EF;color:var(--gold-deep);-webkit-tap-highlight-color:transparent}
+.m-mag-tags a:hover{background:#FFF1CB;border-color:#B8860B}
+.m-qf{background:#FFFFFF;border:1px solid var(--line-gold);border-radius:10px;padding:14px 15px;box-shadow:var(--shadow-s);display:flex;flex-direction:column;gap:10px}
+.m-qf-gift{display:flex;align-items:flex-start;gap:7px;padding:9px 12px;border:1px solid rgba(184,134,11,.42);border-left:3px solid #B8860B;border-radius:4px;background:linear-gradient(100deg,#FFF3D4 0%,#FFFBF3 100%);font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#5A4306;word-break:keep-all}
+.m-qf-gift svg{width:15px;height:15px;flex:none;margin-top:2px;color:#B8860B}
+.m-qf-gift b{font-weight:800;color:#7E5A08}
+.m-qf-lead{font-size:13px;color:var(--ink-2);line-height:1.6;letter-spacing:-.02em;word-break:keep-all}
+.m-qf-lead b{color:#7E5A08}
+.m-qf .field{margin-bottom:0}
+.m-qf-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:420px){.m-qf-row{grid-template-columns:1fr}}
+.m-qf .field label .opt{font-size:11px;font-weight:600;color:var(--muted);margin-left:3px}
+.m-qf input[type="date"]{min-height:46px}
+.m-qf-err{display:none;font-size:12.5px;font-weight:700;color:#B0532C;line-height:1.5}
+.m-qf-err.on{display:block}
+.m-qf-btn{width:100%;min-height:50px;font-size:15px;font-weight:800;gap:7px}
+.m-qf-fallback{display:flex;align-items:center;justify-content:center;gap:8px}
+.m-qf-copy{background:none;border:none;padding:4px 2px;font:inherit;font-size:12px;font-weight:700;color:var(--gold-deep);text-decoration:underline;cursor:pointer}
+.m-qf-fallback .copy-ok{margin-top:0}
+.m-qf .form-note{margin-top:0}
+.m-qf-tels{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-top:10px;border-top:1px dashed rgba(150,105,10,.3);font-size:12.5px}
+.m-qf-tels span{font-weight:800;color:#7E5A08;margin-right:2px}
+.m-qf-tels a{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#181512;padding:5px 9px;border:1px solid var(--line-gold);border-radius:6px;background:#FCF8EF;-webkit-tap-highlight-color:transparent}
+.m-qf-tels a svg{width:13px;height:13px;color:#B8860B}
+.m-qf-tels a:hover{border-color:#B8860B;background:#FFF1CB}
