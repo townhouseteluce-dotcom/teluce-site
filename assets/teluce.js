@@ -589,7 +589,7 @@
       '  <span class="bm-badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>직영 모델하우스 · 100% 사전예약제</span>',
       '  <h2 class="bm-title" id="bookModalTitle">방문 예약 — <em>문자 한 통이면 끝</em></h2>',
       '  <p class="bm-desc" id="bookModalDesc">경기도 용인시 처인구 <b>임원로 114-5</b>, 노란 ‘구경하는 집’ 현수막이 걸린 <b>직영 모델하우스</b>입니다. 시행사 직영으로 계약 진행 다수 · 전속 인테리어 디자이너가 2호·4호까지 직접 인테리어를 맡습니다.<b class="bm-gift">사전예약 방문 시 소정의 사은품 증정</b></p>',
-      '  <p class="bm-park" id="bookModalPark"><b>주차는 무조건 모델하우스 바로 아래 광폭 벙커주차장에 하세요.</b> 입구 쪽(단지 아래) 일반 주차장은 호객 행위가 있고, 걸어서 올라와야 해서 춥거나 비 오는 날 불편합니다. 절대 세우지 마세요. 입구에서 안내하는 사람들 말은 듣지 말고 그냥 모델하우스로 바로 들어오세요. 단, 방문은 무조건 사전 연락(사전예약)을 해야 합니다. 사전 연락하시면 정확한 상담을 해 드립니다.</p>',
+      '  <p class="bm-park" id="bookModalPark"><b>주차는 무조건 모델하우스 바로 아래 광폭 벙커주차장에 하세요.</b> 입구 쪽(단지 아래) 일반 주차장에 세우면 직영 모델하우스까지 걸어서 올라와야 해서 춥거나 비 오는 날 불편합니다. 세우지 마세요. 입구 쪽 안내소에서는 계속 말을 거실 수 있으니 그냥 모델하우스로 바로 들어오세요. 단, 방문은 무조건 사전 연락(사전예약)을 해야 합니다. 사전 연락하시면 정확한 상담을 해 드립니다.</p>',
       '  <div class="bm-form">',
       '    <div class="bm-row2">',
       '      <div class="field"><label for="bmName">성함 <span class="req">*</span></label><input id="bmName" type="text" autocomplete="name" placeholder="홍길동"></div>',
