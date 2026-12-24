@@ -1123,13 +1123,17 @@ a.m-sum small{font-size:12px;color:var(--muted);line-height:1.4}
 .dp-pop.open{display:flex}
 .dp-card{position:relative;width:100%;max-width:470px;max-height:calc(100dvh - 20px);overflow-y:auto;background:linear-gradient(170deg,#FFFFFF 0%,#FFFBF3 62%,#FFF6E2 100%);border:1px solid var(--line-gold);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -24px rgba(50,34,10,.55);padding:20px 16px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
 .dp-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,rgba(184,134,11,0),#C4932E 50%,rgba(184,134,11,0))}
-@media(min-width:640px){.dp-pop{align-items:center;padding:24px}.dp-card{border-radius:14px;border-bottom:1px solid var(--line-gold);padding:26px 24px 20px;box-shadow:0 40px 80px -30px rgba(50,34,10,.6)}}
+@media(min-width:640px){.dp-pop{align-items:center;padding:24px}.dp-card{border-radius:14px;border-bottom:1px solid var(--line-gold);padding:26px 24px 20px;box-shadow:0 40px 80px -30px rgba(50,34,10,.6)}.dp-photo img{height:160px;object-position:50% 30%}}
 .dp-card:focus{outline:none}
 .dp-x{position:absolute;right:8px;top:8px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line-gold);border-radius:50%;color:var(--ink-2);padding:0}
 .dp-x:hover{border-color:#B8860B;color:#7E5A08}
 .dp-x svg{width:15px;height:15px}
 .dp-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#FFF1CB;border:1px solid rgba(184,134,11,.5);font-size:11.5px;font-weight:800;color:#7E5A08;letter-spacing:-.01em}
 .dp-badge svg{width:12px;height:12px;color:#B8860B}
+.dp-photo{position:relative;margin:10px 0 0;padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--line-gold);background:#EFE6D2}
+.dp-photo picture{display:block}
+.dp-photo img{display:block;width:100%;height:150px;object-fit:cover;object-position:50% 30%}
+.dp-photo-tag{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:rgba(24,21,18,.74);color:#FFF8E6;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1.5}
 .dp-title{margin:10px 0 0;font-size:clamp(20px,5.6vw,25px);line-height:1.32;font-weight:800;letter-spacing:-.04em;color:#181512}
 .dp-title em{font-style:normal;color:#B8860B}
 .dp-body{margin-top:10px;font-size:13.5px;line-height:1.72;color:#3D362D;word-break:keep-all}
