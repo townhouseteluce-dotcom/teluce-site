@@ -448,7 +448,7 @@
         '성함: ' + (name || '(미입력)'),
         '연락처: ' + (phone || '(미입력)'),
         '방문 희망일: ' + dateLabel(dateEl ? dateEl.value : ''),
-        '방문 전 꼭 연락(사전예약) 부탁드립니다. 사전예약 방문 시 소정의 사은품 증정.'
+        '방문은 무조건 사전 연락(사전예약) 부탁드립니다. 사전예약 방문 시 소정의 사은품 증정. 주차는 모델하우스 바로 아래 광폭 벙커주차장에 해 주세요.'
       ];
       return lines.join('\n');
     }
@@ -567,7 +567,7 @@
     if (!hidden()) openPop();
   })();
 
-  /* ---------- 방문 예약 즉시 모달 (#bookModal — 모든 '방문 예약' 버튼에서 그 자리에서 열림, 2026-12-24g) ---------- */
+  /* ---------- 방문 예약 즉시 모달 (#bookModal — 모든 '방문 예약' 버튼에서 그 자리에서 열림, 2026-12-24g / 방문 주차 안내 2026-12-24h) ---------- */
   (function(){
     if (document.getElementById('bookModal')) return;
     var PHONE = '+821062356914';
@@ -588,7 +588,8 @@
       '  <button class="bm-x" id="bookModalX" type="button" aria-label="방문 예약 닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button>',
       '  <span class="bm-badge"><svg aria-hidden="true"><use href="#i-pin"/></svg>직영 모델하우스 · 100% 사전예약제</span>',
       '  <h2 class="bm-title" id="bookModalTitle">방문 예약 — <em>문자 한 통이면 끝</em></h2>',
-      '  <p class="bm-desc" id="bookModalDesc">경기도 용인시 처인구 <b>임원로 114-5</b>, 노란 ‘구경하는 집’ 현수막이 걸린 <b>직영 모델하우스</b>입니다. 방문은 <b>100% 사전예약제</b>입니다.<b class="bm-gift">사전예약 방문 시 소정의 사은품 증정</b></p>',
+      '  <p class="bm-desc" id="bookModalDesc">경기도 용인시 처인구 <b>임원로 114-5</b>, 노란 ‘구경하는 집’ 현수막이 걸린 <b>직영 모델하우스</b>입니다. 시행사 직영으로 계약 진행 다수 · 전속 인테리어 디자이너가 2호·4호까지 직접 인테리어를 맡습니다.<b class="bm-gift">사전예약 방문 시 소정의 사은품 증정</b></p>',
+      '  <p class="bm-park" id="bookModalPark"><b>주차는 무조건 모델하우스 바로 아래 광폭 벙커주차장에 하세요.</b> 입구 쪽(단지 아래) 일반 주차장은 호객 행위가 있고, 걸어서 올라와야 해서 춥거나 비 오는 날 불편합니다. 절대 세우지 마세요. 입구에서 안내하는 사람들 말은 듣지 말고 그냥 모델하우스로 바로 들어오세요. 단, 방문은 무조건 사전 연락(사전예약)을 해야 합니다. 사전 연락하시면 정확한 상담을 해 드립니다.</p>',
       '  <div class="bm-form">',
       '    <div class="bm-row2">',
       '      <div class="field"><label for="bmName">성함 <span class="req">*</span></label><input id="bmName" type="text" autocomplete="name" placeholder="홍길동"></div>',
@@ -654,7 +655,7 @@
         '성함: ' + (name || '(미입력)'),
         '연락처: ' + (phone || '(미입력)'),
         '방문 희망일: ' + dateLabel(dateEl ? dateEl.value : ''),
-        '방문 전 꼭 연락(사전예약) 부탁드립니다. 사전예약 방문 시 소정의 사은품 증정.'
+        '방문은 무조건 사전 연락(사전예약) 부탁드립니다. 사전예약 방문 시 소정의 사은품 증정. 주차는 모델하우스 바로 아래 광폭 벙커주차장에 해 주세요.'
       ].join('\n');
     }
     function sync(){

@@ -1252,3 +1252,17 @@ a.m-sum small{font-size:12px;color:var(--muted);line-height:1.4}
 .bm-preview{margin:6px 0 0;padding:8px 10px;border:1px dashed rgba(150,105,10,.4);border-radius:6px;background:#FFFDF8;font:inherit;font-size:11.5px;line-height:1.55;color:#4A4236;white-space:pre-wrap;word-break:break-all;max-height:104px;overflow-y:auto;-webkit-user-select:all;user-select:all}
 .bm-note{margin-top:7px;font-size:11.5px;color:var(--muted);line-height:1.55}
 .bm-more{display:flex;align-items:center;justify-content:center;min-height:38px;margin-top:8px;border-top:1px dashed rgba(150,105,10,.3);padding-top:8px;font-size:12.5px;font-weight:800;color:#7E5A08}
+
+/* ---------- 방문 주차 안내 — 광폭 벙커주차장 통일 (2026-12-24h) ---------- */
+.m-house-box p.m-house-park{display:flex;align-items:flex-start;gap:7px;padding:9px 11px;border:1px solid rgba(184,134,11,.42);border-left:3px solid #B8860B;border-radius:4px;background:#FFF4D8;font-size:13px;line-height:1.6;color:#3F2E04;word-break:keep-all}
+.m-house-box p.m-house-park svg{width:15px;height:15px;flex:none;margin-top:2px;color:#B8860B}
+.m-house-box p.m-house-park b{font-weight:800;color:#181512}
+.m-house-box p.m-house-direct{padding:7px 10px;border:1px solid rgba(124,90,34,.24);border-radius:4px;background:#FFFBF3;font-size:12.5px !important;line-height:1.55 !important;color:#4A4236 !important;word-break:keep-all}
+.m-house-box p.m-house-direct b{font-weight:800;color:#181512}
+.m-house-box p.m-house-pre{font-size:13px;line-height:1.6;color:#3D362D;font-weight:700;word-break:keep-all}
+.m-house-box p.m-house-pre b{font-weight:800;color:#181512}
+.dp-park{margin-top:10px;padding:10px 12px;border:1px solid rgba(184,134,11,.5);border-left:4px solid #B8860B;border-radius:4px;background:#FFF4D8;font-size:13.5px;line-height:1.62;color:#3F2E04;font-weight:800;word-break:keep-all}
+.dp-park b{font-weight:800;color:#181512}
+.dmh-stop p+p{margin-top:8px}
+.bm-park{margin-top:8px;padding:9px 11px;border:1px solid rgba(184,134,11,.5);border-left:4px solid #B8860B;border-radius:4px;background:#FFF4D8;font-size:12.5px;line-height:1.58;color:#3F2E04;font-weight:800;word-break:keep-all}
+.bm-park b{font-weight:800;color:#181512}
