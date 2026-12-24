@@ -7,7 +7,7 @@
 - 메인 `index.html` 모바일 390px 약 3,830px(약 4.5화면): 히어로(대표 사진 클릭 → `/gallery/`) → 핵심 요약 4칸(전부 `<a href>` 연결: `/price/#status`·`/price/#types`·`/faq/#calc`·`/location/`) → 모델하우스 세대 한정 DP 가전 이벤트 배너(`/price/#direct`) → 메뉴 타일 5개 → 2026.11 현장 영상 3편(무음 자동/탭 일시정지) → 화보 6장(2×3) → 17세대 분양 현황 띠(7세대 완료·10세대 상담) → 입지 3줄 → 직영 모델하우스 박스.
 - **다이렉트 모델하우스 팝업**(`#directPop`): 첫 접속 시 바로 1회 표시(모바일 하단 시트·데스크톱 중앙 카드), `sessionStorage`(`teluce.directPop.hidden`)로 같은 세션에서 닫으면 다시 안 뜸. 전화 010-6235-6914·대표 010-4825-7879·방문 예약 `/contact/`·닫기·오늘 그만 보기. 허위·과장 문구 없음.
 - **폰 다크모드 자동 반전 차단**: 전 6개 페이지 `<meta name="color-scheme" content="light only">`·`supported-color-schemes`, CSS `:root{color-scheme:light only}` + `html,body` 배경·글자 명시.
-- **화사한 톤**: 흰색(`#FFFFFF`) ↔ 햇살 크림(`#FFFBF3`) 교차 배경, 리치 골드(`#B8860B`/`#C4932E`), 짙은 차콜(`#181512`). CSS/JS `?v=20261224c`.
+- **화사한 톤**: 흰색(`#FFFFFF`) ↔ 햇살 크림(`#FFFBF3`) 교차 배경, 리치 골드(`#B8860B`/`#C4932E`), 짙은 차콜(`#181512`). CSS/JS `?v=20261224d`.
 - 데스크톱 이중 헤더 정리: `.ch-nav` 숨기고 `.ch-tabs` 하나로 통일. `/faq/`에 `#calc` 앵커 추가.
 
 ## 2026-12-24 초압축 허브 개편 (1차)

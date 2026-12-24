@@ -1134,7 +1134,8 @@ a.m-sum small{font-size:12px;color:var(--muted);line-height:1.4}
 .dp-title em{font-style:normal;color:#B8860B}
 .dp-body{margin-top:10px;font-size:13.5px;line-height:1.72;color:#3D362D;word-break:keep-all}
 .dp-body b{color:#181512;font-weight:700}
-.dp-note{margin-top:10px;padding:8px 12px;border-left:3px solid #B8860B;background:#FFF4D8;font-size:12.5px;font-weight:700;line-height:1.5;color:#5A4306}
+.dp-note{margin-top:10px;padding:9px 12px;border-left:3px solid #B8860B;background:#FFF4D8;font-size:13.5px;font-weight:700;line-height:1.55;color:#5A4306;word-break:keep-all}
+.dp-note b{font-weight:800;color:#3F2E04}
 .dp-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
 .dp-actions .btn{min-height:46px;padding:0 6px;font-size:13px;gap:5px;white-space:nowrap}
 .dp-actions .btn svg{width:14px;height:14px}
@@ -1155,3 +1156,15 @@ a.m-sum small{font-size:12px;color:var(--muted);line-height:1.4}
   .m-ev-go{margin-left:auto}
 }
 @media(min-width:760px){.tour-reel{grid-template-columns:repeat(3,minmax(0,232px));justify-content:center;gap:14px}}
+
+/* ---------- 사전예약·소정의 사은품 강조 (2026-12-24d) ---------- */
+.m-hero-gift{display:flex;align-items:flex-start;gap:7px;margin-top:2px;padding:9px 12px;border:1px solid rgba(184,134,11,.42);border-left:3px solid #B8860B;border-radius:4px;background:linear-gradient(100deg,#FFF3D4 0%,#FFFBF3 100%);font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.45;color:#5A4306;word-break:keep-all}
+.m-hero-gift svg{width:15px;height:15px;flex:none;margin-top:2px;color:#B8860B}
+.m-hero-gift b{font-weight:800;color:#7E5A08}
+.m-house-box p.m-house-gift{display:flex;align-items:flex-start;gap:7px;padding:8px 11px;border:1px solid rgba(184,134,11,.42);border-left:3px solid #B8860B;border-radius:4px;background:#FFF4D8;font-size:13px;font-weight:700;line-height:1.45;color:#5A4306;word-break:keep-all}
+.m-house-box p.m-house-gift svg{width:15px;height:15px;flex:none;margin-top:2px;color:#B8860B}
+.m-house-box p.m-house-gift b{font-weight:800;color:#7E5A08}
+.booking-gift{display:flex;align-items:flex-start;gap:8px;margin-top:12px;padding:12px 15px;border:1px solid rgba(184,134,11,.45);border-left:3px solid #B8860B;border-radius:4px;background:linear-gradient(100deg,#FFF3D4 0%,#FFFBF3 100%);font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.55;color:#5A4306;word-break:keep-all}
+.booking-gift svg{width:17px;height:17px;flex:none;margin-top:3px;color:#B8860B}
+.booking-gift b{font-weight:800;color:#7E5A08}
+@media(max-width:640px){.booking-gift{font-size:14px;padding:11px 13px}}
