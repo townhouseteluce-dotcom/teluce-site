@@ -410,4 +410,61 @@
       });
     }
   })();
+
+  /* ---------- 다이렉트 모델하우스 안내 팝업 (첫 접속 1회, 같은 세션에서 닫으면 다시 안 뜸) ---------- */
+  (function(){
+    var pop = document.getElementById('directPop');
+    if (!pop) return;
+    var card = document.getElementById('directPopCard');
+    var xBtn = document.getElementById('directPopX');
+    var closeBtn = document.getElementById('directPopClose');
+    var todayBtn = document.getElementById('directPopToday');
+    var KEY = 'teluce.directPop.hidden';
+    var lastFocus = null;
+
+    function hidden(){
+      try { return window.sessionStorage.getItem(KEY) === '1'; } catch (err) { return false; }
+    }
+    function remember(){
+      try { window.sessionStorage.setItem(KEY, '1'); } catch (err) {}
+    }
+    function openPop(){
+      if (pop.classList.contains('open')) return;
+      lastFocus = document.activeElement;
+      pop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      if (card && card.focus) card.focus({preventScroll:true});
+    }
+    function closePop(mark){
+      if (!pop.classList.contains('open')) return;
+      if (mark) remember();
+      pop.classList.remove('open');
+      var drawer = document.getElementById('chDrawer');
+      document.body.style.overflow = (drawer && drawer.classList.contains('open')) ? 'hidden' : '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+      lastFocus = null;
+    }
+
+    if (xBtn) xBtn.addEventListener('click', function(){ closePop(true); });
+    if (closeBtn) closeBtn.addEventListener('click', function(){ closePop(true); });
+    if (todayBtn) todayBtn.addEventListener('click', function(){ closePop(true); });
+    pop.addEventListener('click', function(e){ if (e.target === pop) closePop(true); });
+    window.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && pop.classList.contains('open')) closePop(true);
+    });
+    pop.addEventListener('keydown', function(e){
+      if (e.key !== 'Tab' || !card) return;
+      var f = card.querySelectorAll('button, a[href]');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+    // 방문 예약 등 페이지 이동 링크를 누르면 같은 세션에서 다시 뜨지 않게
+    Array.prototype.forEach.call(pop.querySelectorAll('a[href^="/"]'), function(a){
+      a.addEventListener('click', function(){ remember(); });
+    });
+
+    if (!hidden()) openPop();
+  })();
 })();
