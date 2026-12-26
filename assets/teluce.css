@@ -379,6 +379,30 @@ h2.title{font-size:clamp(24px,3.4vw,36px);line-height:1.36;font-weight:700;lette
 .loc-list .dist{font-family:var(--ff-serif);font-size:12px;color:var(--gold-deep);letter-spacing:.06em;white-space:nowrap;margin-left:auto;padding-top:3px;flex:none}
 .dev-note{margin-top:18px;padding:16px 18px;border:1px solid var(--line-gold);background:rgba(176,138,62,.08);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
 .dev-note b{color:var(--gold-deep)}
+/* ---------- 고림동 정비사업 개발 지도 (입지 페이지) ---------- */
+.devmap{background:var(--cream-2);border-top:1px solid var(--line)}
+.devmap-fig{max-width:820px;margin:clamp(20px,3vw,30px) auto 0;border:1px solid var(--line-gold);background:#fff;padding:clamp(6px,1vw,10px);box-shadow:var(--shadow-s)}
+.devmap-fig picture{display:block}
+.devmap-fig img{display:block;width:100%;height:auto}
+.devmap-fig figcaption{margin-top:8px;font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center}
+.devmap-table-wrap{margin-top:clamp(18px,2.6vw,26px);overflow-x:auto;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow-s);-webkit-overflow-scrolling:touch}
+.devmap-table{width:100%;min-width:720px;border-collapse:collapse;font-size:13.5px;line-height:1.55;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.devmap-table caption{caption-side:top;padding:14px 16px 12px;text-align:left;font-size:13px;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line);background:#FFFBF3}
+.devmap-table th,.devmap-table td{padding:11px 12px;border-bottom:1px solid rgba(150,105,10,.14);text-align:left;vertical-align:middle;word-break:keep-all}
+.devmap-table thead th{background:#FBF3E2;font-size:12px;font-weight:700;color:var(--gold-deep);letter-spacing:.02em;white-space:nowrap}
+.devmap-table tbody tr:last-child th,.devmap-table tbody tr:last-child td{border-bottom:0}
+.devmap-table tbody th{font-weight:700;color:var(--ink);white-space:nowrap}
+.devmap-table tbody td b{color:var(--ink);font-weight:700}
+.devmap-table tbody td small{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
+.devmap-table td.dm-dist{font-weight:800;color:var(--gold-deep);white-space:nowrap}
+.devmap-table tr.is-teluce td,.devmap-table tr.is-teluce th{background:#FFF6E6}
+.dm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;flex:none}
+.dm-dot-station{background:#1F7A3D}
+.dm-dot-district{background:#C8641E}
+.dm-dot-zone{background:#2F7D4E}
+.dm-dot-site{background:#C62828}
+.devmap-note{margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:640px){.devmap-table{font-size:12.5px}.devmap-table th,.devmap-table td{padding:9px 10px}}
 
 /* ---------- status ---------- */
 .status{background:var(--cream-2);border-top:1px solid var(--line)}
@@ -1118,6 +1142,14 @@ a.m-sum small{font-size:12px;color:var(--muted);line-height:1.4}
 .m-loc li b{color:#181512;font-weight:800}
 .m-loc-ico{width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;background:#FFF3D6;border:1px solid rgba(184,134,11,.28);color:#8A6308}
 .m-loc-ico svg{width:16px;height:16px}
+/* ---------- 고림동 정비사업 개발 지도 (메인) ---------- */
+.m-devmap{max-width:460px;margin:10px auto 0;border:1px solid rgba(150,105,10,.3);border-radius:10px;background:#FFFFFF;overflow:hidden;box-shadow:0 2px 10px rgba(90,64,10,.06)}
+.m-devmap a{display:block;-webkit-tap-highlight-color:transparent}
+.m-devmap picture{display:block}
+.m-devmap img{display:block;width:100%;height:auto}
+.m-devmap figcaption{padding:9px 11px 10px;border-top:1px solid rgba(150,105,10,.18);font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:-.02em}
+.m-devmap figcaption b{display:block;margin-bottom:2px;font-size:13px;font-weight:800;line-height:1.4;color:#181512}
+.m-devmap figcaption span{display:block}
 
 /* ---------- 다이렉트 모델하우스 팝업 (모바일 하단 시트 / 데스크톱 중앙) ---------- */
 .dp-pop{position:fixed;inset:0;z-index:150;display:none;align-items:flex-end;justify-content:center;background:rgba(24,17,8,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
